@@ -365,7 +365,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 <div class="head">
 <p class="kicker">What it lets you do</p>
 <h2>Replace the workaround with the computation</h2>
-<p>Eight examples out of several hundred topics. Each one started as a production problem.</p>
+<p>Nine examples out of several hundred topics. Each one started as a production problem.</p>
 </div>
 <div class="application-grid">
 <article class="application-card application-feature">
@@ -384,41 +384,48 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 
 <article class="application-card">
 <div class="app-top"><span>03 · Volume 2 · Curvature</span></div>
-<h3>Curvature on an SDF, without the polygons</h3>
-<p>On volumes, Houdini only measures the mean curvature of a fog volume. Here curvature is taken on the SDF or heightfield itself: no round trip through polygons, no mesh resolution to choose, less memory. One shape operator gives every curvature type and both principal directions at once, where Measure SOP needs a node per type. Shape index runs from −1 to 1, ready to drive procedural work: isolate ridges on a terrain, run cracks along them, advect a heightfield along its directions.</p>
-<div class="app-tags"><span>SDF</span><span>Heightfields</span><span>Shape operator</span><span>Principal directions</span><span>Shape index</span></div>
+<h3>Curvature directly from SDFs and heightfields</h3>
+<p>Measure principal curvatures and directions on the sampled field without a polygon conversion round trip. Use shape index and related quantities to isolate terrain and surface features, guide modifications and build new procedural effects.</p>
+<div class="app-tags"><span>Hessian</span><span>Shape operator</span><span>Shape index</span><span>SDF</span><span>Heightfields</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>04 · Volume 2 · Fitting</span></div>
-<h3>A best-fit plane that works outside SOPs</h3>
-<p>Houdini has no best-fit plane, so the usual trick is to keep the largest face of the Bound SOP's oriented box: approximate, and only available where SOPs are. Build the covariance matrix and the plane, principal axes and oriented box come out analytically, in VEX, so the same code runs in a shader, in COPs without breaking OpenCL, or in APEX. Boxes stay stable over time instead of flipping axes, and a rigid transform taken from animated geometry can be inverted, or matched in translation, rotation or non-uniform scale only.</p>
-<div class="app-tags"><span>Covariance matrix</span><span>Best-fit plane</span><span>Principal axes</span><span>Oriented bounding box</span><span>Rigid transforms</span></div>
+<div class="app-top"><span>04 · Volume 2 · Fitting and bounds</span></div>
+<h3>Compute a best-fit plane directly</h3>
+<p>Understand covariance and principal-axis analysis instead of taking the largest face from a bounding-box SOP as an approximation. Reuse the same methods for point-cloud normals, oriented boxes and cylinders, tighter bounding volumes and temporally consistent orientation frames.</p>
+<div class="app-tags"><span>Covariance</span><span>PCA</span><span>EVD</span><span>SVD</span><span>OBB / OBC</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>05 · Volume 1 · Subdivision</span></div>
+<div class="app-top"><span>05 · Volume 2 · Vector fields</span></div>
+<h3>Discover what a velocity field is doing</h3>
+<p>Separate stretching, rotation, compression and expansion using the velocity-gradient tensor. Interpret the symmetric and antisymmetric parts, principal deformations, strain measures, vorticity, the Q-criterion and λ₂ criterion.</p>
+<div class="app-tags"><span>Velocity gradient</span><span>Strain</span><span>Vorticity</span><span>Q-criterion</span><span>λ₂ criterion</span></div>
+</article>
+
+<article class="application-card">
+<div class="app-top"><span>06 · Volume 2 · Numerical reconstruction</span><strong class="app-development">In development</strong></div>
+<h3>Recover a field from its derivatives</h3>
+<p>Start with heightfield gradients and the goal of recovering the heights. Follow the connection to Laplacians, boundary conditions, minimal surfaces, attribute interpolation and reconstructing modified vector fields through numerical solves.</p>
+<div class="app-tags"><span>Grad / div / curl</span><span>Laplacian</span><span>Linear solvers</span><span>Helmholtz</span></div>
+</article>
+
+<article class="application-card">
+<div class="app-top"><span>07 · Volume 1 · Subdivision</span></div>
 <h3>Adaptive subdivision that survives a close-up</h3>
 <p>The extreme close-ups in <em>X-Men: Dark Phoenix</em> needed sub-pixel detail, which means adaptive subdivision at very high levels. OpenSubdiv does not stitch the borders between subdivided groups, and the cook time of Houdini’s own algorithm grows quadratically, which rules it out long before level 12. Catmull-Clark written in VEX, with adaptivity and boundary rules built in, cooks in seconds.</p>
 <div class="app-tags"><span>Catmull-Clark</span><span>Adaptive subdivision</span><span>OpenSubdiv</span><span>Boundary rules</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>06 · Volume 1 · Gradients</span></div>
-<h3>Give a crack a direction to open in</h3>
-<p>The face cracks in <em>X-Men: Dark Phoenix</em> had to know which way to open. Geodesic distance is only a number per point; its gradient is the direction. Houdini has no gradient for attributes, so it is computed directly on the mesh. The usual detour through a volume and back ties the result to the voxel size and is less exact.</p>
-<div class="app-tags"><span>Geodesic distance</span><span>Attribute gradients</span><span>Mesh</span></div>
+<div class="app-top"><span>08 · Volume 1 · Gradients</span></div>
+<h3>Turn geodesic distance into fracture directions</h3>
+<p>Compute geodesic distance gradients directly on polygonal surfaces, turning scalar distance attributes into directional fields for art-directed fracture. Use these directions to control how cracks open, as in <em>X-Men: Dark Phoenix</em>, without converting the geometry to a voxel grid.</p>
+<div class="app-tags"><span>Geodesic distance</span><span>Attribute gradients</span><span>Directional fields</span><span>Fracture control</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>07 · Volume 1 · Caustics</span></div>
-<h3>Caustics without the dots</h3>
-<p>Points are refracted through a deformed water surface and carried to the ground analytically, by projection onto a plane instead of intersection tests against polygons: faster, lighter and more accurate. Rasterising them into a volume removes the dotty look without needing far more points, and an unsharp mask written in VEX sharpens the pattern.</p>
-<div class="app-tags"><span>Refraction</span><span>Analytical projection</span><span>Volume rasterization</span><span>Unsharp mask</span></div>
-</article>
-
-<article class="application-card application-wide">
-<div class="app-top"><span>08 · Volume 1 · Point clouds</span></div>
+<div class="app-top"><span>09 · Volume 1 · Point clouds</span></div>
 <h3>Cull what the camera cannot see, by radius</h3>
 <p>Culling hidden points is a simple optimisation until the points have different sizes: a large point in front should hide the small ones behind it, and the stock point cloud functions cannot express that. The same chapter rebuilds the smooth filtering that <code>pcopen()</code> has and <code>pcfind()</code> does not, so you are not tied to the old functions to get it.</p>
 <div class="app-tags"><span>Point clouds</span><span>Variable pscale</span><span>Occlusion culling</span><span>pcopen()</span><span>pcfind()</span></div>
