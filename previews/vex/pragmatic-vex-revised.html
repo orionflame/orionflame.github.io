@@ -370,50 +370,50 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 <div class="application-grid">
 <article class="application-card application-feature">
 <div class="app-top"><span>01 · Volume 2 · Velocity fields</span><strong class="app-development">Solver chapters in development</strong></div>
-<h3>Take a velocity field apart</h3>
-<p>A flow can look right and still carry expansion you did not ask for, too much spin, or stretching in the wrong direction. The velocity-gradient tensor shows which of those is happening, and where. Helmholtz decomposition separates the divergence-free, curl-free and harmonic parts, which Houdini can remove but not hand back to you. MPM already writes out the deformation gradient; this is how to read it. Editing a part, say 20% less curl or noise on the divergence, and solving for the new field comes with the linear solver chapters.</p>
+<h3>Decompose a velocity field into components you can control</h3>
+<p>Use Helmholtz decomposition to separate a velocity field into divergence-free, curl-free and harmonic components. Analyze local deformation using the velocity-gradient tensor and the deformation gradient available in MPM. Reconstructing a field from targeted changes to its divergence or curl is part of the solver chapters in development.</p>
 <div class="app-tags"><span>Velocity-gradient tensor</span><span>Helmholtz decomposition</span><span>Deformation gradient</span><span>Curl</span><span>Divergence</span><span>Linear solvers</span></div>
 </article>
 
 <article class="application-card">
 <div class="app-top"><span>02 · Volume 2 · Oceans</span><strong class="app-development">In development</strong></div>
-<h3>Invert the ocean instead of raycasting it</h3>
-<p>An ocean spectrum moves water sideways as well as up, so the water under a hull did not start directly beneath it. The usual fix is to ray the collision geometry onto the displaced surface and subtract the displacement found there, an approximation that gets worse as the chop increases. Instead, the spectrum itself is inverted numerically. Simulate against the inverted colliders, apply the regular spectrum afterwards, and they come out matching their original shape.</p>
+<h3>Map collision geometry into undisplaced ocean space</h3>
+<p>Numerically invert ocean-spectrum displacement to map collision geometry back into simulation space, accounting for horizontal as well as vertical displacement. Simulate against the inverse-mapped colliders, then apply the original spectrum to restore their alignment in the displaced ocean without relying on a raycast approximation.</p>
 <div class="app-tags"><span>Ocean spectrum</span><span>Numerical inversion</span><span>Collision geometry</span></div>
 </article>
 
 <article class="application-card">
 <div class="app-top"><span>03 · Volume 2 · Curvature</span></div>
-<h3>Curvature directly from SDFs and heightfields</h3>
-<p>Measure principal curvatures and directions on the sampled field without a polygon conversion round trip. Use shape index and related quantities to isolate terrain and surface features, guide modifications and build new procedural effects.</p>
+<h3>Compute curvature directly from SDFs and heightfields</h3>
+<p>Compute principal curvatures and directions directly from the derivatives of SDFs and heightfields using the shape operator. Use shape index and related measures to isolate terrain and surface features, guide procedural modifications and build new effects without converting the sampled field into polygons.</p>
 <div class="app-tags"><span>Hessian</span><span>Shape operator</span><span>Shape index</span><span>SDF</span><span>Heightfields</span></div>
 </article>
 
 <article class="application-card">
 <div class="app-top"><span>04 · Volume 2 · Fitting and bounds</span></div>
 <h3>Compute a best-fit plane directly</h3>
-<p>Understand covariance and principal-axis analysis instead of taking the largest face from a bounding-box SOP as an approximation. Reuse the same methods for point-cloud normals, oriented boxes and cylinders, tighter bounding volumes and temporally consistent orientation frames.</p>
+<p>Compute best-fit planes and principal directions directly from point-cloud covariance instead of approximating a plane from the largest face of a bounding box. Reuse the same analysis to estimate normals, construct tighter oriented boxes and cylinders, and maintain temporally consistent orientation frames.</p>
 <div class="app-tags"><span>Covariance</span><span>PCA</span><span>EVD</span><span>SVD</span><span>OBB / OBC</span></div>
 </article>
 
 <article class="application-card">
 <div class="app-top"><span>05 · Volume 2 · Vector fields</span></div>
-<h3>Discover what a velocity field is doing</h3>
-<p>Separate stretching, rotation, compression and expansion using the velocity-gradient tensor. Interpret the symmetric and antisymmetric parts, principal deformations, strain measures, vorticity, the Q-criterion and λ₂ criterion.</p>
+<h3>Analyze deformation and rotation within a flow</h3>
+<p>Analyze the velocity-gradient tensor by separating its symmetric strain-rate and antisymmetric rotation components. Use principal strain rates and vorticity to characterize stretching, compression, expansion and rotation, and apply the Q-criterion and λ₂ criterion to identify vortical structures.</p>
 <div class="app-tags"><span>Velocity gradient</span><span>Strain</span><span>Vorticity</span><span>Q-criterion</span><span>λ₂ criterion</span></div>
 </article>
 
 <article class="application-card">
 <div class="app-top"><span>06 · Volume 2 · Numerical reconstruction</span><strong class="app-development">In development</strong></div>
-<h3>Recover a field from its derivatives</h3>
-<p>Start with heightfield gradients and the goal of recovering the heights. Follow the connection to Laplacians, boundary conditions, minimal surfaces, attribute interpolation and reconstructing modified vector fields through numerical solves.</p>
+<h3>Reconstruct fields from their derivatives</h3>
+<p>Reconstruct a heightfield from its gradients by solving a discrete Laplacian system with appropriate boundary conditions. Extend the same numerical framework to minimal surfaces, attribute interpolation and vector-field reconstruction from prescribed divergence and curl.</p>
 <div class="app-tags"><span>Grad / div / curl</span><span>Laplacian</span><span>Linear solvers</span><span>Helmholtz</span></div>
 </article>
 
 <article class="application-card">
 <div class="app-top"><span>07 · Volume 1 · Subdivision</span></div>
-<h3>Adaptive subdivision that survives a close-up</h3>
-<p>The extreme close-ups in <em>X-Men: Dark Phoenix</em> needed sub-pixel detail, which means adaptive subdivision at very high levels. OpenSubdiv does not stitch the borders between subdivided groups, and the cook time of Houdini’s own algorithm grows quadratically, which rules it out long before level 12. Catmull-Clark written in VEX, with adaptivity and boundary rules built in, cooks in seconds.</p>
+<h3>Adapt subdivision to the detail a shot requires</h3>
+<p>Implement adaptive Catmull-Clark subdivision in VEX, refining geometry where detail is needed while maintaining continuity across subdivision boundaries. Use high subdivision levels to resolve sub-pixel detail in extreme close-ups, as in <em>X-Men: Dark Phoenix</em>, without uniformly refining the entire mesh.</p>
 <div class="app-tags"><span>Catmull-Clark</span><span>Adaptive subdivision</span><span>OpenSubdiv</span><span>Boundary rules</span></div>
 </article>
 
@@ -426,8 +426,8 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 
 <article class="application-card">
 <div class="app-top"><span>09 · Volume 1 · Point clouds</span></div>
-<h3>Cull what the camera cannot see, by radius</h3>
-<p>Culling hidden points is a simple optimisation until the points have different sizes: a large point in front should hide the small ones behind it, and the stock point cloud functions cannot express that. The same chapter rebuilds the smooth filtering that <code>pcopen()</code> has and <code>pcfind()</code> does not, so you are not tied to the old functions to get it.</p>
+<h3>Cull occluded points using their actual radii</h3>
+<p>Compute camera-based occlusion on point clouds with varying radii, accounting for how larger points obscure smaller ones. Implement the smooth filtering behavior of <code>pcopen()</code> for <code>pcfind()</code>, giving you control over point-cloud filtering without relying on the older function.</p>
 <div class="app-tags"><span>Point clouds</span><span>Variable pscale</span><span>Occlusion culling</span><span>pcopen()</span><span>pcfind()</span></div>
 </article>
 </div>
