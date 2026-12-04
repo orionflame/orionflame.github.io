@@ -68,8 +68,10 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 .media-slot iframe{display:block;width:100%;height:100%;border:0}
 .player-title{position:absolute;top:14px;left:14px;max-width:calc(100% - 74px);padding:6px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;font-weight:550;line-height:1.45;pointer-events:none}
 .player-link,.player-reset{position:absolute;top:14px;right:14px;width:31px;height:31px;display:grid;place-items:center;z-index:3;border:1px solid #ffffff45;border-radius:5px;color:#fff;background:#080a0ecc;font-size:18px;opacity:0}
-.media-slot:hover .player-link,.media-slot:focus-within .player-link,.player-reset{opacity:1}
-.player-reset{right:52px;font-size:19px}
+.player-link{display:none}
+.player-reset{right:14px;font-size:19px;opacity:1}
+.media-slot[data-state="error"] .player-link{display:grid;opacity:1}
+.media-slot[data-state="error"] .player-reset{right:52px}
 .media-status{font-size:12px;color:var(--sub);line-height:1.6;padding:10px 14px;margin:0;background:#11161d}
 .media-status:empty{display:none}
 .row .player-title{display:none}
@@ -87,8 +89,10 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 .vol h3{font-size:30px;line-height:1.1;letter-spacing:-.045em;margin:0 0 9px}
 .vol .status{font-size:12px;color:var(--dim);margin:0 0 14px}
 .vol .say{font-size:15px;color:#c3c8d0;line-height:1.65;margin:0 0 18px;max-width:520px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;padding:0;list-style:none}
-.chips li{font-size:12px;line-height:1.3;padding:7px 10px;background:#141a23;border:1px solid rgba(255,255,255,.12);border-radius:3px;color:#dde1e7}
+.highlight-groups{margin:16px 0 22px;display:grid;gap:14px}
+.highlight-groups>div{display:flex;gap:6px;flex-wrap:wrap}
+.highlight-groups b{width:100%;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#aeb5c0;margin-bottom:3px}
+.highlight-groups span{font-size:10px;line-height:1.4;padding:6px 8px;background:#141a23;border:1px solid #303a47;border-radius:3px;color:#d7dbe2}
 .links{display:flex;gap:22px;flex-wrap:wrap}
 .links a{font-size:11px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--warm)}
 .vol.v2 .links a{color:var(--blue)}
@@ -293,9 +297,11 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 <h3>The Eigenveil of Entropy</h3>
 <p class="status">151 videos · Over 11 hours available now · 4K · More chapters in development</p>
 <p class="say">Analytical answers that run wherever VEX runs, from SOPs to shaders and COPs: best-fit planes and oriented boxes, curvature measured directly on SDFs and heightfields, and velocity fields split into their divergence-free, curl-free and harmonic parts.</p>
-<ul class="chips">
-<li>Best-fit planes</li><li>Oriented bounding boxes</li><li>Rigid transform matching</li><li>SVD</li><li>PCA</li><li>Eigendecomposition</li><li>SDF &amp; heightfield curvature</li><li>Shape index</li><li>Shape operator</li><li>Hessians</li><li>Jacobians</li><li>Helmholtz decomposition</li><li>Geodesic distance</li>
-</ul>
+<div class="highlight-groups">
+<div><b>Decompositions &amp; fitting</b><span>Best-fit planes</span><span>Oriented bounding boxes</span><span>Rigid transform matching</span><span>SVD</span><span>PCA</span><span>Eigendecomposition</span></div>
+<div><b>Geometry &amp; shape</b><span>Jacobians</span><span>Hessians</span><span>Shape operator</span><span>SDF &amp; heightfield curvature</span><span>Shape index</span><span>Geodesic distance</span></div>
+<div><b>Fields &amp; dynamics</b><span>Helmholtz decomposition</span></div>
+</div>
 <div class="links"><a href="#curriculum">Full curriculum ↓</a></div>
 </div>
 <div aria-label="Price $795; existing customers $695" class="price"><b>$795</b><span>Existing customers</span><i>$695</i></div>
@@ -306,10 +312,12 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 <h3>The Manifold of Morphology</h3>
 <p class="status">163 videos · Over 15 hours · 4K · Complete</p>
 <p class="say">Implement Catmull-Clark subdivision, trace contour lines directly on subdivision limit surfaces, and create sea and pool caustics in VEX.</p>
-<ul class="chips">
-<li>Catmull-Clark in VEX</li><li>OpenSubdiv limit surfaces</li><li>Adaptive subdivision</li><li>Gradient descent</li><li>Isolines &amp; streamlines</li><li>Half-edges</li><li>Point relaxation</li><li>pgfind lookups</li><li>Custom fusing</li><li>Sea &amp; pool caustics</li><li>Multithreaded geometry creation</li>
-</ul>
-<div class="links"><a href="#curriculum">Full curriculum ↓</a><a href="https://animatrix.dpdcart.com/cart/add?method_id=216868&amp;product_id=199182" rel="noopener" target="_blank">Buy Volume 1 ↗</a></div>
+<div class="highlight-groups">
+<div><b>Surfaces</b><span>Catmull-Clark in VEX</span><span>Adaptive subdivision</span><span>OpenSubdiv limit surfaces</span></div>
+<div><b>Fields &amp; topology</b><span>Gradient descent</span><span>Isolines &amp; streamlines</span><span>Half-edges</span><span>Sea &amp; pool caustics</span><span>Point relaxation</span></div>
+<div><b>VEX architecture</b><span>Multithreaded geometry creation</span><span>pgfind lookups</span><span>Custom fusing</span></div>
+</div>
+<div class="links"><a href="#curriculum">Full curriculum ↓</a></div>
 </div>
 <div aria-label="Price $795; existing customers $695" class="price"><b>$795</b><span>Existing customers</span><i>$695</i></div>
 </article>
