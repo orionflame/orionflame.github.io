@@ -128,16 +128,20 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 .three span+h3{margin-top:12px}
 .three p{font-size:15px;line-height:1.72;color:var(--sub);margin:0}
 
-/* ideas */
-.ideas{display:grid;grid-template-columns:1fr 1fr;gap:54px 44px}
-.idea{min-width:0}
-.ph{aspect-ratio:16/9;border:1px dashed rgba(255,255,255,.2);border-radius:7px;background:repeating-linear-gradient(135deg,#0d1117 0 14px,#10151c 14px 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px;color:var(--dim)}
-.ph b{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#aab2bd}
-.ph span{font-size:13px;line-height:1.5;max-width:380px}
-.idea .kicker{margin:22px 0 10px}
-.idea h3{font-size:28px;line-height:1.12;letter-spacing:-.04em;margin:0 0 13px}
-.idea p:not(.kicker){font-size:15.5px;line-height:1.72;color:var(--sub);margin:0}
-.tag{display:inline-block;margin-left:8px;padding:3px 8px;border:1px solid #4a7591;border-radius:100px;font-size:9px;letter-spacing:.1em;color:var(--blue)}
+/* Text-only application cards, styled from the November 15 reference. */
+.application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.application-card{min-width:0;border:1px solid #313e4c;border-radius:8px;background:linear-gradient(150deg,#121923,#0c1017 76%);padding:26px 28px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.application-card.application-feature{grid-column:1/-1;min-height:285px;background:radial-gradient(ellipse at 100% 0,rgba(76,136,193,.18),transparent 50%),linear-gradient(125deg,#162736,#11141b);border-color:#5b8aaa;padding:34px 38px}
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;color:#90d1ff;text-transform:uppercase;font-size:10px;font-weight:850;letter-spacing:.16em}
+.app-top strong{font-size:9px;letter-spacing:.07em;border:1px solid #597a94;border-radius:100px;padding:6px 9px;text-transform:none;white-space:nowrap}
+.app-top .app-development{border-color:#7b6654;color:#f1c28f}
+.application-card h3{font-size:clamp(21px,2.25vw,29px);line-height:1.13;letter-spacing:-.04em;color:#fbfbfb;margin:23px 0 12px}
+.application-feature h3{font-size:clamp(28px,3.4vw,42px);max-width:850px}
+.application-card p{color:#bcc8d1;font-size:13px;line-height:1.75;max-width:850px;margin:0 0 13px}
+.app-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
+.app-tags span{font-size:10px;line-height:1.3;border:1px solid #465769;background:#15202a;color:#b5cde1;border-radius:20px;padding:6px 9px}
+.application-card.application-wide{grid-column:1/-1}
+@media(max-width:760px){.application-grid{grid-template-columns:1fr}.application-card.application-feature,.application-card.application-wide{grid-column:auto}.application-card,.application-card.application-feature{padding:23px}.app-top{flex-wrap:wrap}}
 
 /* lesson rows */
 .rows{display:grid;gap:70px}
@@ -208,7 +212,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 .foot{border-top:1px solid #2b2f33;padding:32px 28px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
 
 @media(max-width:1000px){
-  .two,.ideas,.cur,.three,.bundle{grid-template-columns:1fr}
+  .two,.cur,.three,.bundle{grid-template-columns:1fr}
   .row,.row.flip{grid-template-columns:1fr;gap:22px}
   .row.flip .media-slot{order:0}
   .rows{gap:54px}
@@ -231,7 +235,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
   .bundle{padding:32px 22px;margin-top:64px}
   .cur-vol{padding:22px 20px 10px}
   .band{padding:56px 0}
-  .row h3,.idea h3{font-size:25px}
+  .row h3{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -363,64 +367,62 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 <h2>Replace the workaround with the computation</h2>
 <p>Eight examples out of several hundred topics. Each one started as a production problem.</p>
 </div>
-<div class="ideas">
-
-<article class="idea">
-<div class="ph"><b>Image placeholder</b><span>A velocity field beside its divergence-free and curl-free parts</span></div>
-<p class="kicker blue">Volume 2 · Velocity fields</p>
+<div class="application-grid">
+<article class="application-card application-feature">
+<div class="app-top"><span>01 · Volume 2 · Velocity fields</span><strong class="app-development">Solver chapters in development</strong></div>
 <h3>Take a velocity field apart</h3>
-<p>A flow can look right and still carry expansion you did not ask for, too much spin, or stretching in the wrong direction. The velocity-gradient tensor shows which of those is happening, and where. Helmholtz decomposition separates the divergence-free, curl-free and harmonic parts, which Houdini can remove but not hand back to you. MPM already writes out the deformation gradient; this is how to read it. Editing a part, say 20% less curl or noise on the divergence, and solving for the new field comes with the linear solver chapters. <span class="tag">IN DEVELOPMENT</span></p>
+<p>A flow can look right and still carry expansion you did not ask for, too much spin, or stretching in the wrong direction. The velocity-gradient tensor shows which of those is happening, and where. Helmholtz decomposition separates the divergence-free, curl-free and harmonic parts, which Houdini can remove but not hand back to you. MPM already writes out the deformation gradient; this is how to read it. Editing a part, say 20% less curl or noise on the divergence, and solving for the new field comes with the linear solver chapters.</p>
+<div class="app-tags"><span>Velocity-gradient tensor</span><span>Helmholtz decomposition</span><span>Deformation gradient</span><span>Curl</span><span>Divergence</span><span>Linear solvers</span></div>
 </article>
 
-<article class="idea">
-<div class="ph"><b>Image placeholder</b><span>Collision geometry in displaced ocean space and in rest space</span></div>
-<p class="kicker blue">Volume 2 · Oceans <span class="tag">IN DEVELOPMENT</span></p>
+<article class="application-card">
+<div class="app-top"><span>02 · Volume 2 · Oceans</span><strong class="app-development">In development</strong></div>
 <h3>Invert the ocean instead of raycasting it</h3>
 <p>An ocean spectrum moves water sideways as well as up, so the water under a hull did not start directly beneath it. The usual fix is to ray the collision geometry onto the displaced surface and subtract the displacement found there, an approximation that gets worse as the chop increases. Instead, the spectrum itself is inverted numerically. Simulate against the inverted colliders, apply the regular spectrum afterwards, and they come out matching their original shape.</p>
+<div class="app-tags"><span>Ocean spectrum</span><span>Numerical inversion</span><span>Collision geometry</span></div>
 </article>
 
-<article class="idea">
-<div class="ph"><b>Image placeholder</b><span>Shape index and principal curvature directions on an SDF and a heightfield</span></div>
-<p class="kicker blue">Volume 2 · Curvature</p>
+<article class="application-card">
+<div class="app-top"><span>03 · Volume 2 · Curvature</span></div>
 <h3>Curvature on an SDF, without the polygons</h3>
 <p>On volumes, Houdini only measures the mean curvature of a fog volume. Here curvature is taken on the SDF or heightfield itself: no round trip through polygons, no mesh resolution to choose, less memory. One shape operator gives every curvature type and both principal directions at once, where Measure SOP needs a node per type. Shape index runs from −1 to 1, ready to drive procedural work: isolate ridges on a terrain, run cracks along them, advect a heightfield along its directions.</p>
+<div class="app-tags"><span>SDF</span><span>Heightfields</span><span>Shape operator</span><span>Principal directions</span><span>Shape index</span></div>
 </article>
 
-<article class="idea">
-<div class="ph"><b>Image placeholder</b><span>A point cloud with its best-fit plane and oriented bounding box</span></div>
-<p class="kicker blue">Volume 2 · Fitting</p>
+<article class="application-card">
+<div class="app-top"><span>04 · Volume 2 · Fitting</span></div>
 <h3>A best-fit plane that works outside SOPs</h3>
 <p>Houdini has no best-fit plane, so the usual trick is to keep the largest face of the Bound SOP's oriented box: approximate, and only available where SOPs are. Build the covariance matrix and the plane, principal axes and oriented box come out analytically, in VEX, so the same code runs in a shader, in COPs without breaking OpenCL, or in APEX. Boxes stay stable over time instead of flipping axes, and a rigid transform taken from animated geometry can be inverted, or matched in translation, rotation or non-uniform scale only.</p>
+<div class="app-tags"><span>Covariance matrix</span><span>Best-fit plane</span><span>Principal axes</span><span>Oriented bounding box</span><span>Rigid transforms</span></div>
 </article>
 
-<article class="idea">
-<div class="ph"><b>Image placeholder</b><span>Adaptive subdivision on a face in close-up, refined only where the fracture is</span></div>
-<p class="kicker">Volume 1 · Subdivision</p>
+<article class="application-card">
+<div class="app-top"><span>05 · Volume 1 · Subdivision</span></div>
 <h3>Adaptive subdivision that survives a close-up</h3>
 <p>The extreme close-ups in <em>X-Men: Dark Phoenix</em> needed sub-pixel detail, which means adaptive subdivision at very high levels. OpenSubdiv does not stitch the borders between subdivided groups, and the cook time of Houdini’s own algorithm grows quadratically, which rules it out long before level 12. Catmull-Clark written in VEX, with adaptivity and boundary rules built in, cooks in seconds.</p>
+<div class="app-tags"><span>Catmull-Clark</span><span>Adaptive subdivision</span><span>OpenSubdiv</span><span>Boundary rules</span></div>
 </article>
 
-<article class="idea">
-<div class="ph"><b>Image placeholder</b><span>Geodesic distance on a head, with its gradient drawn as vectors</span></div>
-<p class="kicker">Volume 1 · Gradients</p>
+<article class="application-card">
+<div class="app-top"><span>06 · Volume 1 · Gradients</span></div>
 <h3>Give a crack a direction to open in</h3>
 <p>The face cracks in <em>X-Men: Dark Phoenix</em> had to know which way to open. Geodesic distance is only a number per point; its gradient is the direction. Houdini has no gradient for attributes, so it is computed directly on the mesh. The usual detour through a volume and back ties the result to the voxel size and is less exact.</p>
+<div class="app-tags"><span>Geodesic distance</span><span>Attribute gradients</span><span>Mesh</span></div>
 </article>
 
-<article class="idea">
-<div class="ph"><b>Image placeholder</b><span>Pool caustics: raw points beside the rasterised, sharpened result</span></div>
-<p class="kicker">Volume 1 · Caustics</p>
+<article class="application-card">
+<div class="app-top"><span>07 · Volume 1 · Caustics</span></div>
 <h3>Caustics without the dots</h3>
 <p>Points are refracted through a deformed water surface and carried to the ground analytically, by projection onto a plane instead of intersection tests against polygons: faster, lighter and more accurate. Rasterising them into a volume removes the dotty look without needing far more points, and an unsharp mask written in VEX sharpens the pattern.</p>
+<div class="app-tags"><span>Refraction</span><span>Analytical projection</span><span>Volume rasterization</span><span>Unsharp mask</span></div>
 </article>
 
-<article class="idea">
-<div class="ph"><b>Image placeholder</b><span>Points of varying pscale seen from camera, before and after occlusion culling</span></div>
-<p class="kicker">Volume 1 · Point clouds</p>
+<article class="application-card application-wide">
+<div class="app-top"><span>08 · Volume 1 · Point clouds</span></div>
 <h3>Cull what the camera cannot see, by radius</h3>
 <p>Culling hidden points is a simple optimisation until the points have different sizes: a large point in front should hide the small ones behind it, and the stock point cloud functions cannot express that. The same chapter rebuilds the smooth filtering that <code>pcopen()</code> has and <code>pcfind()</code> does not, so you are not tied to the old functions to get it.</p>
+<div class="app-tags"><span>Point clouds</span><span>Variable pscale</span><span>Occlusion culling</span><span>pcopen()</span><span>pcfind()</span></div>
 </article>
-
 </div>
 </section>
 
