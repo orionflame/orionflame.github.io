@@ -365,67 +365,66 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 <div class="head">
 <p class="kicker">Applied techniques</p>
 <h2>Not just what the formulas mean<br>What you can do with them</h2>
-<p>Nine examples out of several hundred topics. Each one started as a production problem.</p>
 </div>
 <div class="application-grid">
 <article class="application-card application-feature">
-<div class="app-top"><span>01 · Volume 2 · Velocity fields</span><strong class="app-development">Solver chapters in development</strong></div>
+<div class="app-top"><span>Volume 2 · Velocity fields</span><strong class="app-development">Solver chapters in development</strong></div>
 <h3>Decompose a velocity field into components you can control</h3>
 <p>Use Helmholtz decomposition to separate a velocity field into divergence-free, curl-free and harmonic components. Analyze local deformation using the velocity-gradient tensor and the deformation gradient available in MPM. Reconstructing a field from targeted changes to its divergence or curl is part of the solver chapters in development.</p>
 <div class="app-tags"><span>Velocity-gradient tensor</span><span>Helmholtz decomposition</span><span>Deformation gradient</span><span>Curl</span><span>Divergence</span><span>Linear solvers</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>02 · Volume 2 · Oceans</span><strong class="app-development">In development</strong></div>
+<div class="app-top"><span>Volume 2 · Oceans</span><strong class="app-development">In development</strong></div>
 <h3>Map collision geometry into undisplaced ocean space</h3>
 <p>Numerically invert ocean-spectrum displacement to map collision geometry back into simulation space, accounting for horizontal as well as vertical displacement. Simulate against the inverse-mapped colliders, then apply the original spectrum to restore their alignment in the displaced ocean without relying on a raycast approximation.</p>
 <div class="app-tags"><span>Ocean spectrum</span><span>Numerical inversion</span><span>Collision geometry</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>03 · Volume 2 · Curvature</span></div>
+<div class="app-top"><span>Volume 2 · Curvature</span></div>
 <h3>Compute curvature directly from SDFs and heightfields</h3>
 <p>Compute principal curvatures and directions directly from the derivatives of SDFs and heightfields using the shape operator. Use shape index and related measures to isolate terrain and surface features, guide procedural modifications and build new effects without converting the sampled field into polygons.</p>
 <div class="app-tags"><span>Hessian</span><span>Shape operator</span><span>Shape index</span><span>SDF</span><span>Heightfields</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>04 · Volume 2 · Fitting and bounds</span></div>
+<div class="app-top"><span>Volume 2 · Fitting and bounds</span></div>
 <h3>Compute a best-fit plane directly</h3>
 <p>Compute best-fit planes and principal directions directly from point-cloud covariance instead of approximating a plane from the largest face of a bounding box. Reuse the same analysis to estimate normals, construct tighter oriented boxes and cylinders, and maintain temporally consistent orientation frames.</p>
 <div class="app-tags"><span>Covariance</span><span>PCA</span><span>EVD</span><span>SVD</span><span>OBB / OBC</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>05 · Volume 2 · Vector fields</span></div>
+<div class="app-top"><span>Volume 2 · Vector fields</span></div>
 <h3>Analyze deformation and rotation within a flow</h3>
 <p>Analyze the velocity-gradient tensor by separating its symmetric strain-rate and antisymmetric rotation components. Use principal strain rates and vorticity to characterize stretching, compression, expansion and rotation, and apply the Q-criterion and λ₂ criterion to identify vortical structures.</p>
 <div class="app-tags"><span>Velocity gradient</span><span>Strain</span><span>Vorticity</span><span>Q-criterion</span><span>λ₂ criterion</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>06 · Volume 2 · Numerical reconstruction</span><strong class="app-development">In development</strong></div>
+<div class="app-top"><span>Volume 2 · Numerical reconstruction</span><strong class="app-development">In development</strong></div>
 <h3>Reconstruct fields from their derivatives</h3>
 <p>Reconstruct a heightfield from its gradients by solving a discrete Laplacian system with appropriate boundary conditions. Extend the same numerical framework to minimal surfaces, attribute interpolation and vector-field reconstruction from prescribed divergence and curl.</p>
 <div class="app-tags"><span>Grad / div / curl</span><span>Laplacian</span><span>Linear solvers</span><span>Helmholtz</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>07 · Volume 1 · Subdivision</span></div>
+<div class="app-top"><span>Volume 1 · Subdivision</span></div>
 <h3>Adapt subdivision to the detail a shot requires</h3>
 <p>Implement adaptive Catmull-Clark subdivision in VEX, refining geometry where detail is needed while maintaining continuity across subdivision boundaries. Use high subdivision levels to resolve sub-pixel detail in extreme close-ups, as in <em>X-Men: Dark Phoenix</em>, without uniformly refining the entire mesh.</p>
 <div class="app-tags"><span>Catmull-Clark</span><span>Adaptive subdivision</span><span>OpenSubdiv</span><span>Boundary rules</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>08 · Volume 1 · Gradients</span></div>
+<div class="app-top"><span>Volume 1 · Gradients</span></div>
 <h3>Turn geodesic distance into fracture directions</h3>
 <p>Compute geodesic distance gradients directly on polygonal surfaces, turning scalar distance attributes into directional fields for art-directed fracture. Use these directions to control how cracks open, as in <em>X-Men: Dark Phoenix</em>, without converting the geometry to a voxel grid.</p>
 <div class="app-tags"><span>Geodesic distance</span><span>Attribute gradients</span><span>Directional fields</span><span>Fracture control</span></div>
 </article>
 
 <article class="application-card">
-<div class="app-top"><span>09 · Volume 1 · Point clouds</span></div>
+<div class="app-top"><span>Volume 1 · Point clouds</span></div>
 <h3>Cull occluded points using their actual radii</h3>
 <p>Compute camera-based occlusion on point clouds with varying radii, accounting for how larger points obscure smaller ones. Implement the smooth filtering behavior of <code>pcopen()</code> for <code>pcfind()</code>, giving you control over point-cloud filtering without relying on the older function.</p>
 <div class="app-tags"><span>Point clouds</span><span>Variable pscale</span><span>Occlusion culling</span><span>pcopen()</span><span>pcfind()</span></div>
