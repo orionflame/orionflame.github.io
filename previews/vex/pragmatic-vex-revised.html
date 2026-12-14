@@ -376,15 +376,15 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 
 <article class="application-card">
 <div class="app-top"><span>Volume 2 · Oceans</span><strong class="app-development">In development</strong></div>
-<h3>Invert ocean-spectrum displacement</h3>
-<p>Given a position on a displaced ocean surface, numerically recover its corresponding position before displacement. Account for the horizontal displacement of the ocean spectrum rather than treating the surface as a heightfield.</p>
+<h3>Map collision geometry into undisplaced ocean space</h3>
+<p>Numerically invert ocean-spectrum displacement to transform collision geometry into the undisplaced space in which the fluid simulation runs. Account for both horizontal and vertical displacement so the simulated fluid aligns with the colliders when the ocean spectrum is reapplied.</p>
 <div class="app-tags"><span>Ocean spectrum</span><span>Numerical inversion</span><span>Collision geometry</span></div>
 </article>
 
 <article class="application-card">
 <div class="app-top"><span>Volume 2 · Curvature</span></div>
 <h3>Compute curvature directly from SDFs and heightfields</h3>
-<p>Construct the shape operator from surface derivatives to compute principal curvatures and their directions directly on SDFs and heightfields. Use shape index to distinguish local surface shapes such as ridges, valleys and saddles, and curvedness to measure the magnitude of curvature.</p>
+<p>Compute principal curvatures and directions directly from SDF and heightfield derivatives using the shape operator. In FLIP simulations, use surface SDF curvature to identify regions for whitewater generation or modify fluid behavior as a function of local surface shape. Avoid the additional discretization error, computation time and memory overhead of converting volumes to meshes and back.</p>
 <div class="app-tags"><span>Hessian</span><span>Shape operator</span><span>Shape index</span><span>SDF</span><span>Heightfields</span></div>
 </article>
 
@@ -418,8 +418,8 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 
 <article class="application-card">
 <div class="app-top"><span>Volume 1 · Gradients</span></div>
-<h3>Compute geodesic distance gradients on meshes</h3>
-<p>Compute the surface gradient of a geodesic distance attribute directly on polygonal geometry. The gradient gives the local direction of increasing distance; isolines follow directions perpendicular to it. Geodesic distances and attribute gradients are part of the adaptive fracture synthesis technique presented using <em>X-Men: Dark Phoenix</em>.</p>
+<h3>Open and close cracks along polygonal surfaces</h3>
+<p>Compute geodesic distance gradients directly on polygonal surfaces to determine the direction in which each point should move to open or close a crack while following the underlying surface. This is part of the adaptive fracture synthesis technique developed for <em>X-Men: Dark Phoenix</em>.</p>
 <div class="app-tags"><span>Geodesic distance</span><span>Attribute gradients</span><span>Directional fields</span><span>Fracture control</span></div>
 </article>
 
