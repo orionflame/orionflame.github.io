@@ -410,6 +410,20 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 </article>
 
 <article class="application-card">
+<div class="app-top"><span>Volume 2 · Transformations</span></div>
+<h3>Extract transformations from point clouds</h3>
+<p>Recover the translation, rotation and non-uniform scale relating two sets of corresponding points, with control over which transformation components are retained. Solve for an arbitrary linear transformation between point clouds when rotation and scale alone are insufficient.</p>
+<div class="app-tags"><span>SVD</span><span>Polar decomposition</span><span>Least squares</span><span>Affine transformations</span></div>
+</article>
+
+<article class="application-card">
+<div class="app-top"><span>Volume 2 · FLIP fluids</span><strong class="app-development">In development</strong></div>
+<h3>Anisotropy-aware FLIP sheet refinement</h3>
+<p>Use local anisotropy in the particle distribution to refine undersampled thin fluid sheets and fill gaps in FLIP simulations.</p>
+<div class="app-tags"><span>FLIP</span><span>Anisotropy</span><span>Particle refinement</span><span>Gap filling</span></div>
+</article>
+
+<article class="application-card">
 <div class="app-top"><span>Volume 1 · Subdivision</span></div>
 <h3>Implement adaptive Catmull-Clark subdivision</h3>
 <p>Implement Catmull-Clark subdivision in VEX and refine selected regions of a mesh rather than increasing the subdivision level everywhere. Evaluate the OpenSubdiv limit surface to place the adaptively subdivided points on the smooth surface.</p>
@@ -424,10 +438,24 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 </article>
 
 <article class="application-card">
+<div class="app-top"><span>Volume 1 · Performance</span></div>
+<h3>Multithreaded geometry generation in VEX</h3>
+<p>Structure geometry-generation operations for parallel execution in VEX. Decouple operations into separate stages, use hashing for point matching and profile the implementation to identify performance bottlenecks.</p>
+<div class="app-tags"><span>Multithreading</span><span>Operator decoupling</span><span>Hashing</span><span>Profiling</span></div>
+</article>
+
+<article class="application-card">
+<div class="app-top"><span>Volume 1 · Topology</span></div>
+<h3>Custom geometry fusing in VEX</h3>
+<p>Implement custom point fusing in VEX with control over attribute interpolation when points are merged. Preserve attribute data and group membership while modifying the mesh topology.</p>
+<div class="app-tags"><span>Point fusing</span><span>Topology</span><span>Attribute interpolation</span><span>Group preservation</span></div>
+</article>
+
+<article class="application-card">
 <div class="app-top"><span>Volume 1 · Point clouds</span></div>
-<h3>Camera-based occlusion with variable point radii</h3>
-<p>Cull points based on camera occlusion while accounting for varying point radii (<code>pscale</code>). The point-cloud lessons also cover smooth filtering with <code>pcopen()</code> and <code>pcfind()</code>.</p>
-<div class="app-tags"><span>Point clouds</span><span>Variable pscale</span><span>Occlusion culling</span><span>pcopen()</span><span>pcfind()</span></div>
+<h3>Surface point relaxation and packing</h3>
+<p>Relax points on arbitrary polygonal surfaces to improve the uniformity of their distribution. Use self-proximity analysis to account for nearby regions of the surface when relaxing points and improving packing.</p>
+<div class="app-tags"><span>Point relaxation</span><span>Surface sampling</span><span>Self-proximity</span><span>Point packing</span></div>
 </article>
 </div>
 </section>
