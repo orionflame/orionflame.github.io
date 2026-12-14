@@ -376,7 +376,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 
 <article class="application-card">
 <div class="app-top"><span>Volume 2 · Oceans</span><strong class="app-development">In development</strong></div>
-<h3>Map collision geometry into undisplaced ocean space</h3>
+<h3>Inverse ocean spectrum for fluid simulations</h3>
 <p>Numerically invert ocean-spectrum displacement to transform collision geometry into the undisplaced space in which the fluid simulation runs. Account for both horizontal and vertical displacement so the simulated fluid aligns with the colliders when the ocean spectrum is reapplied.</p>
 <div class="app-tags"><span>Ocean spectrum</span><span>Numerical inversion</span><span>Collision geometry</span></div>
 </article>
@@ -390,8 +390,8 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;color:#ffc27b}
 
 <article class="application-card">
 <div class="app-top"><span>Volume 2 · Fitting and bounds</span></div>
-<h3>Compute a best-fit plane directly</h3>
-<p>Compute a least-squares plane from the covariance matrix of a point cloud. The eigenvector associated with the smallest eigenvalue gives the plane normal. Use principal axes to construct oriented bounding boxes and cylinders, and examine temporal consistency of their orientation.</p>
+<h3>Compute best-fit lines and planes directly</h3>
+<p>Compute least-squares lines and planes from the covariance matrix of a point cloud. The eigenvector associated with the largest eigenvalue gives the best-fit line direction, while the one associated with the smallest gives the best-fit plane normal. Both pass through the centroid. Use principal axes to construct oriented bounding boxes and cylinders, and examine temporal consistency of their orientation.</p>
 <div class="app-tags"><span>Covariance</span><span>PCA</span><span>EVD</span><span>SVD</span><span>OBB / OBC</span></div>
 </article>
 
