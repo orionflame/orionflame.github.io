@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Pragmatic VEX — Advanced Houdini training by Animatrix</title>
+<meta name="description" content="Two independent courses by Yunus Balcioglu on procedural geometry, surface analysis and velocity fields in Houdini. Watch lessons and explore the curriculum.">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/inter-latin.woff2">
+<link rel="preload" as="image" href="gradient.webp">
+<link rel="icon" href="media/pragmatic-splash-logo.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body id="top">
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.25Q6.5 2.5 8 3.45L21 11Q22.6 12 21 13L8 20.55Q6.5 21.5 6.5 19.75Z" fill="currentColor"/></symbol>
+<symbol id="paths" viewBox="0 0 24 24"><path d="M2 20C17 19 7 5 21 3M6 22C21 20 11 8 22 7M1 16C13 15 3 4 17 1"/></symbol>
+<symbol id="lines" viewBox="0 0 24 24"><path d="M1 9Q6 0 12 5T23 3M1 15Q6 6 12 11T23 9M1 21Q6 12 12 17T23 15"/></symbol>
+<symbol id="shape" viewBox="0 0 24 24"><path d="M2 6Q12 17 22 6L17 18Q12 21 7 18Z M7 18Q13 8 22 6M2 6Q12 9 17 18"/></symbol>
+</svg>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#top" aria-label="Pragmatic VFX home"><img src="media/pragmatic-splash-logo.png" width="76" height="43" alt=""><span>PRAGMATIC<b>VFX</b></span></a>
+<nav id="navigation" aria-label="Main"><a href="#ideas">Applied techniques</a><a href="#lessons">Lessons</a><a href="#curriculum">Curriculum</a><a href="#instructor">Instructor</a></nav>
+<a class="buy" href="#pricing">View pricing</a>
+<button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><i></i><i></i></button>
+</div>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="course">
+<div class="intro">
+<h1 id="course">Pragmatic <strong>VEX</strong></h1>
+<p>Two advanced Houdini courses on procedural geometry, curvature and velocity fields.</p>
+<p class="author">By <a href="#instructor">Yunus “animatrix” Balcioglu</a></p>
+<div class="actions">
+<a href="#trailer-2" class="button primary video" data-trailer="trailer-2"><svg aria-hidden="true"><use href="#play"/></svg>Volume 2 trailer</a>
+<a class="button" href="#curriculum">View curriculum</a>
+</div>
+</div>
+<figure class="terrain">
+<div class="art"><img fetchpriority="high" src="gradient.webp" width="1920" height="1440" alt="Paths of steepest descent on a heightfield, in gold and blue." id="field"></div>
+<figcaption>
+<div class="views" role="group" aria-label="Heightfield visualization">
+<button data-view="gradient" aria-pressed="true"><svg><use href="#paths"/></svg>Gradient paths</button>
+<button data-view="contours" aria-pressed="false"><svg><use href="#lines"/></svg>Contours</button>
+<button data-view="curvature" aria-pressed="false"><svg><use href="#shape"/></svg>Curvature</button>
+</div>
+<p aria-live="polite" id="explain">Each curve follows the steepest slope of the heightfield.</p>
+</figcaption>
+</figure>
+</section>
+<section class="wrap block" id="ideas">
+<h2>Applied techniques</h2>
+<div class="lab">
+<div class="cases">
+<details name="method" open data-demo="plane">
+<summary>Fit a plane to a point cloud</summary>
+<p>Change the height of the orange point and watch the plane tilt. The fit minimizes the sum of squared perpendicular distances.</p>
+<p>The plane passes through the centroid. Its normal is the eigenvector of the covariance matrix with the smallest eigenvalue.</p>
+<a class="topic" href="#v2-fitting">Volume 2 · Fitting &amp; principal analysis</a>
+</details>
+<details name="method" data-demo="match">
+<summary>Match an animated transform</summary>
+<p>You run a simulation near the origin. How do you put it back on the moving character without inheriting its scale?</p>
+<p>Use corresponding points to recover the transform, then choose which components to apply. Compare the white points with the orange reference.</p>
+<a class="topic" href="#v2-transform">Volume 2 · Transformations &amp; registration</a>
+</details>
+<details name="method" data-demo="flow">
+<summary>Separate strain from spin</summary>
+<p>Two nearby particles can drift apart as a flow rotates. How much of that motion actually changes the distance between them?</p>
+<p>Split the velocity gradient into symmetric and antisymmetric parts. The slider changes the spin while keeping the strain rate fixed.</p>
+<a class="topic" href="#v2-flow">Volume 2 · Flow &amp; deformation</a>
+</details>
+<details name="method" data-demo="trace">
+<summary>Trace contours on a surface</summary>
+<p>The gradient points uphill. Turn it 90° in the tangent plane and you get a direction that follows a line of constant height.</p>
+<p>On a subdivision surface, you can evaluate positions and derivatives on the limit surface itself. Change the spacing here to see how the curves resolve the ridges.</p>
+<a class="topic" href="#v1-tracing">Volume 1 · Gradients, isolines &amp; tracing</a>
+</details>
+</div>
+<figure class="diagram">
+<canvas id="plot" width="1280" height="742" aria-label="An interactive least-squares plane through a point cloud"></canvas>
+<figcaption id="controls"></figcaption>
+</figure>
+</div>
+</section>
+<section class="wrap block" id="lessons">
+<h2>Inside the lessons</h2>
+<p class="lead">Seven excerpts from Volume 1. See how gradient descent works on a grid, a heightfield and a character mesh.</p>
+<div class="screening">
+<div class="stage">
+<a class="poster video" href="https://www.youtube.com/watch?v=TFaPW_jZtWc" data-title="Gradient descent on heightfields"><img loading="lazy" src="media/TFaPW_jZtWc.jpg" alt="Play Gradient descent on heightfields"><span class="play"><svg><use href="#play"/></svg></span></a>
+<h3 id="lesson-name">Gradient descent on heightfields</h3>
+<p id="lesson-note">Trace paths directly through the height volume without converting the terrain to polygons.</p>
+</div>
+<div class="playlist" role="group" aria-label="Select a lesson"><button data-id="TFaPW_jZtWc" data-title="Gradient descent on heightfields" data-note="Trace paths directly through the height volume without converting the terrain to polygons." aria-pressed="true"><img src="media/TFaPW_jZtWc.jpg" alt="" loading="lazy">Heightfields</button>
+<button data-id="cwlrnmgyf-4" data-title="From a scalar to a direction" data-note="Compute a gradient on a flat grid and use it to trace the path of steepest descent." aria-pressed="false"><img src="media/cwlrnmgyf-4.jpg" alt="" loading="lazy">Planar geometry</button>
+<button data-id="X1_FrgXfATQ" data-title="Contour lines on a mesh" data-note="Use the surface gradient to trace curves through points with the same attribute value." aria-pressed="false"><img src="media/X1_FrgXfATQ.jpg" alt="" loading="lazy">Contour lines</button>
+<button data-id="CsR09ohdO0A" data-title="Catmull-Clark subdivision" data-note="Build the new face, edge and vertex points, then connect them to form the subdivided mesh." aria-pressed="false"><img src="media/CsR09ohdO0A-1920.png" alt="" loading="lazy">Catmull-Clark subdivision</button>
+<button data-id="28ZWIumhwZA" data-title="OpenSubdiv patches in VEX" data-note="See what osd_patches() returns for a face on the control mesh." aria-pressed="false"><img src="media/28ZWIumhwZA.png" alt="" loading="lazy">OpenSubdiv patches</button>
+<button data-id="_kw54o19Y2Q" data-title="Moving points to the limit surface" data-note="Evaluate the smooth surface and move points onto it using patch coordinates." aria-pressed="false"><img src="media/_kw54o19Y2Q-1920.png" alt="" loading="lazy">The limit surface</button>
+<button data-id="8T4wDpx_4bc" data-title="Isolines on the limit surface" data-note="Trace isolines directly on the smooth subdivision surface of a character." aria-pressed="false"><img src="media/8T4wDpx_4bc.jpg" alt="" loading="lazy">Isolines on the limit surface</button>
+</div>
+</div>
+</section>
+<section class="wrap block" id="curriculum">
+<h2>Curriculum</h2>
+<p class="lead">Each volume stands on its own. Both assume you’re comfortable working in Houdini and writing basic VEX.</p>
+<div class="volumes"><article id="volume-2"><div class="volume-info"><span>Volume 2 &nbsp; / &nbsp; Houdini 22</span><h3>The Eigenveil of Entropy</h3><p>Fit geometry to point clouds, recover transforms from animation, measure curvature on volumes and analyze velocity fields.</p><b>151 videos · Over 11 hours · 4K</b><small>More chapters in development. Updates are included as they’re released.</small><a class="video topic" id="trailer-2" data-title="Volume 2 · The Eigenveil of Entropy" href="https://www.youtube.com/watch?v=NO5lN3K_7YM"><svg><use href="#play"/></svg>Watch the Volume 2 trailer</a></div><div><details id="chapter-2-0" class=""><summary>Linear algebra &amp; matrix decompositions</summary><ul><li>Tensors, orthogonal and orthonormal matrices</li><li>Eigenvalue decomposition (EVD), eigenvectors, diagonalization</li><li>Singular value decomposition (SVD), principal component analysis (PCA)</li><li>Polar decomposition, spectral analysis</li><li>Pseudoinverse (Moore-Penrose), projection matrices</li><li>Matrix norms, spectral norm</li></ul></details>
+<details id="v2-fitting" class=""><summary>Fitting &amp; principal analysis</summary><ul><li>Linear least squares, best-fit line and plane</li><li>Covariance matrix</li><li>Principal axes, point cloud normal estimation</li><li>Regression, dimensionality reduction</li></ul></details>
+<details id="v2-transform" class=""><summary>Transformations &amp; registration</summary><ul><li>Affine transformations</li><li>Matching translation, rotation and non-uniform scale independently</li><li>Arbitrary linear transformation between two point clouds</li><li>Iterative closest point (ICP), point cloud registration</li></ul></details>
+<details id="chapter-2-3" class=""><summary>Bounding volumes &amp; convex hulls</summary><ul><li>Oriented bounding box (OBB) and cylinder (OBC)</li><li>Minimum volume box and cylinder, minimum area rectangle</li><li>Temporal oriented bounding box and cylinder</li><li>Rotating calipers, 2D and 3D convex hulls</li></ul></details>
+<details id="chapter-2-4" class=""><summary>Curvature &amp; surface analysis</summary><ul><li>First and second partial derivatives, Hessian</li><li>First and second fundamental forms</li><li>Shape operator (Weingarten map), smoothing the shape operator</li><li>Principal curvatures and directions</li><li>Mean, Gaussian and normal curvature, curvedness, shape index</li><li>Curvature tensor</li><li>Asymptotic lines and directions, extended past negative curvature and compared with principal directions</li><li>Curvature directly on SDFs and heightfields, terrain analysis</li></ul></details>
+<details id="chapter-2-5" class=""><summary>OpenSubdiv &amp; intrinsic surface methods</summary><ul><li>OpenSubdiv derivatives, normals and intrinsic UVs</li><li>Analytic curvature on the limit surface</li><li>Exact mesh-to-limit-surface correspondence (pointprimuv)</li><li>Shape relaxation and smoothing</li></ul></details>
+<details id="chapter-2-6" class=""><summary>Differential operators &amp; PDEs</summary><ul><li>Gradient, divergence, curl, Laplacian</li><li>Jacobian, gradient tensor, field transformations</li><li>Finite differences, discrete Laplacian stencils, Gaussian derivatives</li><li>Volume discretization, VDB analysis</li><li>PDEs, biharmonic operator and equation</li><li>Dirichlet and Neumann boundary conditions</li><li>Helmholtz decomposition into divergence-free, curl-free and harmonic fields</li></ul></details>
+<details id="v2-flow" class=""><summary>Flow &amp; deformation analysis</summary><ul><li>Velocity gradient tensor, symmetric and anti-symmetric parts</li><li>Strain, strain rate, vorticity and stress tensors</li><li>Field distortion and volume change</li><li>Deformation gradient tensor, principal deformations and directions</li><li>Vorticity, helicity, Q-criterion, Lambda2 method</li><li>Material point method (MPM)</li><li>Vector field visualization</li></ul></details>
+<details id="chapter-2-8" class=""><summary>Sampling, interpolation &amp; numerical tools</summary><ul><li>Trilinear and tricubic interpolation, cubic and smooth volume sampling</li><li>Matrix interpolation, SLERP, smooth spherical interpolation solver</li><li>Attribute interpolation and fill, closest point</li><li>Root finding on SDFs and heightfields, geometric integration</li></ul></details>
+<details id="chapter-2-9" class="dev"><summary>In development</summary><ul><li>Linear solvers</li><li>Geodesic, biharmonic and diffusion distance</li><li>Minimal surfaces</li><li>Inverse ocean spectrum</li><li>Anisotropy-aware sheet refinement and gap filling in thin FLIP fluids</li></ul></details>
+<p class="thanks">Special thanks to Omar Zarifi, Tiago Novello, Cameron White and Jeff Lait.</p></div></article><article id="volume-1"><div class="volume-info"><span>Volume 1 &nbsp; / &nbsp; Houdini 21</span><h3>The Manifold of Morphology</h3><p>Write Catmull-Clark subdivision in VEX, trace curves across meshes, generate caustics and profile the code.</p><b>163 videos · Over 15 hours · 4K</b><small>Complete and updated for Houdini 21.</small><a class="video topic" id="trailer-1" data-title="Volume 1 · The Manifold of Morphology" href="https://www.youtube.com/watch?v=yE4VZfeSb20"><svg><use href="#play"/></svg>Watch the Volume 1 trailer</a></div><div><details id="chapter-1-0" class=""><summary>Point clouds &amp; distribution</summary><ul><li>Smooth point cloud filtering, grid-based lookup with pgfind</li><li>Camera-based occlusion with variable pscale</li><li>Point relaxation, uniform distribution over polygonal surfaces, self proximity, tighter packing</li><li>Clustering, geometric advection</li></ul></details>
+<details id="chapter-1-1" class=""><summary>Kernels &amp; filtering</summary><ul><li>Kernel code generalization, generic VEX kernels</li><li>Convolution kernels, blurring and sharpening attributes</li><li>Cubic Hermite interpolation (smoothstep), shaping functions</li></ul></details>
+<details id="v1-tracing" class=""><summary>Gradients, isolines &amp; tracing</summary><ul><li>Attribute gradient, gradient descent</li><li>Contour lines (isolines) on arbitrary geometry and heightfields</li><li>Streamlines, flowlines, geometry traversal</li><li>Forward and backward tracing, tracing curves</li><li>Flow, vector and direction fields, and visualizing them</li></ul></details>
+<details id="chapter-1-3" class=""><summary>Edges, topology &amp; fusing</summary><ul><li>K-depth neighbours using edges and primitives, half-edges</li><li>Splitting edges, optimizing edge operations</li><li>Custom fusing in VEX with attribute interpolation and group preservation</li></ul></details>
+<details id="chapter-1-4" class=""><summary>Subdivision &amp; limit surfaces</summary><ul><li>Catmull-Clark and bilinear subdivision</li><li>Improved OpenSubdiv Catmull-Clark algorithm</li><li>Adaptive subdivision, boundary rules, quadtrees</li><li>Limit surface evaluation and sampling, isoline display</li></ul></details>
+<details id="chapter-1-5" class=""><summary>Caustics</summary><ul><li>Sea caustics, pool caustics</li></ul></details>
+<details id="chapter-1-6" class=""><summary>Performance &amp; tool design</summary><ul><li>Multithreaded geometry creation, operator decoupling</li><li>Unique pair matching, hashing, unrolling for loops</li><li>Performance profiling, aggressive optimizations</li><li>Generic HDA design</li></ul></details>
+<p class="thanks">Special thanks to Jeff Lait and Mark Elendt.</p></div></article></div>
+</section>
+<section class="wrap block teacher" id="instructor">
+<div>
+<h2>Yunus <span>“animatrix”</span> Balcioglu</h2>
+<p class="role">Senior FX Technical Director</p>
+<p>Yunus has worked at Industrial Light &amp; Magic, MPC and EA BioWare. His film credits include <em>Star Wars: The Rise of Skywalker</em>, <em>Aquaman</em> and <em>X-Men: Dark Phoenix</em>.</p>
+<p>For <em>Dark Phoenix</em>, he developed a way to open branching fractures across a character’s skin. In his Tokyo HIVE talk, he shows how he used geodesic distance and subdivision surface derivatives to control the cracks.</p>
+<div class="links"><a class="video" data-title="Adaptive fracture synthesis · Tokyo HIVE 2025" href="https://www.youtube.com/watch?v=102sG5cjDiA"><svg><use href="#play"/></svg>Tokyo HIVE talk</a><a class="video" data-title="FX Showreel 2020" href="https://www.youtube.com/watch?v=WRpX8zNwbUI"><svg><use href="#play"/></svg>FX showreel</a></div>
+</div>
+<a class="poster video" href="https://www.youtube.com/watch?v=3Q5Rn86H_gE" data-title="Yunus Balcioglu · ASUS ProArt"><img loading="lazy" src="media/3Q5Rn86H_gE.jpg" alt="Yunus Balcioglu at his workstation"><span class="caption"><svg><use href="#play"/></svg>Watch the ASUS ProArt interview</span></a>
+</section>
+<section class="wrap block pricing" id="pricing">
+<div><h2>Pricing</h2><p>Individual licenses include 4K videos and scene files for every released lesson.</p><p>Already own one volume? The other is <strong>$695</strong>.</p><a class="text-link" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20returning%20customer">Returning customer inquiries</a><br><a class="text-link" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20studio%20licensing">Studio and team licensing</a></div>
+<div class="prices">
+<div class="row"><div><h3>Volume 1</h3><p>The Manifold of Morphology</p></div><b>$795</b><a href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20Volume%201%20purchase" class="button" aria-label="Email about buying Volume 1">Inquire</a></div>
+<div class="row"><div><h3>Volume 2</h3><p>The Eigenveil of Entropy</p></div><b>$795</b><a href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20Volume%202%20purchase" class="button" aria-label="Email about buying Volume 2">Inquire</a></div>
+<div class="row both"><div><h3>Both volumes</h3><p>Save $200</p></div><b>$1,390</b><a href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20bundle%20purchase" class="button primary" aria-label="Email about buying the bundle">Inquire</a></div>
+<p class="contact">For purchases, email <a href="mailto:animatrix2k7@gmail.com">animatrix2k7@gmail.com</a>.</p>
+</div>
+</section>
+<section class="wrap block faq" id="faq">
+<h2>Questions</h2>
+<div>
+<details><summary>Can I start with Volume 2?</summary><p>Yes. Choose Volume 2 for fitting, curvature and field analysis. Start with Volume 1 if you’re interested in geometry processing, subdivision or VEX performance.</p></details>
+<details><summary>How much math do I need?</summary><p>Familiarity with everyday Houdini vector math is enough. The lessons introduce the geometry behind each method before implementing it in VEX.</p></details>
+<details><summary>What’s still in development?</summary><p>Volume 1 is complete. The Volume 2 chapters on linear solvers, distance methods, minimal surfaces, inverse ocean displacement and thin FLIP sheets are in development. They’re included as free updates when released.</p></details>
+<details><summary>What comes with each lesson?</summary><p>A 4K recording and the corresponding Houdini scene files. Idle time and waiting for nodes to cook are edited out. Repetitive steps such as typing and arranging nodes are sped up between explanations.</p></details>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Pragmatic VFX</span><a href="#top">Back to top</a></footer>
+<dialog aria-labelledby="video-title"><div class="bar"><b id="video-title"></b><button aria-label="Close video" class="close">×</button></div><div id="player"></div><a target="_blank" rel="noopener" id="direct">Watch on YouTube</a></dialog>
+</body>
+</html>
