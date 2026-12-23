@@ -22,8 +22,8 @@
   --surface:#0c0e13;
   --surface-2:#11141c;
   --txt:#f4f4f6;
-  --sub:#a9b0bc;
-  --dim:#767e8c;
+  --sub:#b3bac6;
+  --dim:#8f97a5;
   --line:rgba(255,255,255,.085);
   --line-strong:rgba(255,255,255,.15);
   --sheen:inset 0 1px 0 rgba(255,255,255,.055);
@@ -62,10 +62,9 @@ code{
 .section{padding-top:96px}
 .section-head{max-width:760px;margin-bottom:40px}
 .eyebrow{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;
-  letter-spacing:.14em;
-  font-weight:600;
+  font-size:11.5px;
+  letter-spacing:.13em;
+  font-weight:700;
   text-transform:uppercase;
   color:var(--dim);
   margin:0 0 12px;
@@ -333,10 +332,10 @@ code{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;
-  letter-spacing:.12em;
+  font-size:12px;
+  letter-spacing:.08em;
   text-transform:uppercase;
+  font-weight:700;
   color:var(--sub);
   margin-bottom:10px;
 }
@@ -351,8 +350,7 @@ code{
   margin:0 0 8px;
 }
 .vol-status{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11.5px;
+  font-size:12.5px;
   color:var(--dim);
   margin:0;
 }
@@ -385,12 +383,10 @@ code{
   line-height:1.55;
 }
 .vol-spec-row dt{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.06em;
+  font-size:12px;
+  font-weight:650;
   color:var(--dim);
-  padding-top:2px;
+  padding-top:1px;
 }
 .vol-spec-row dd{margin:0;color:#d6dbe3}
 .vol-foot{
@@ -401,11 +397,10 @@ code{
   gap:16px;
 }
 .text-link{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11.5px;
-  letter-spacing:.08em;
+  font-size:12px;
+  letter-spacing:.06em;
   text-transform:uppercase;
-  font-weight:600;
+  font-weight:700;
   color:var(--warm);
 }
 .vol-col.v2 .text-link{color:var(--blue)}
@@ -538,15 +533,15 @@ code{
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:10.5px;
-  letter-spacing:.1em;
+  font-size:11.5px;
+  font-weight:650;
+  letter-spacing:.06em;
   text-transform:uppercase;
   color:var(--dim);
   margin-bottom:14px;
 }
 .tech-vol{display:inline-flex;align-items:center;gap:7px}
-.tech-dev{color:var(--warm);letter-spacing:.06em;text-transform:none}
+.tech-dev{color:var(--warm);letter-spacing:.02em;text-transform:none;font-weight:600}
 .tech-cell h3{
   font-size:19px;
   line-height:1.22;
@@ -566,9 +561,8 @@ code{
 .tech-terms{
   margin-top:auto;
   padding-top:12px;
-  border-top:1px solid rgba(255,255,255,.055);
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;
+  border-top:1px solid rgba(255,255,255,.06);
+  font-size:12px;
   line-height:1.6;
   color:var(--dim);
 }
@@ -651,8 +645,7 @@ code{
 }
 .cur-vol h3{font-size:24px;letter-spacing:-.035em;font-weight:750;margin:0 0 6px}
 .cur-vol .meta{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11.5px;
+  font-size:12.5px;
   color:var(--dim);
   margin:0 0 20px;
 }
@@ -673,71 +666,92 @@ code{
 .grp.dev ul{color:#d2c5b3}
 .thanks{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding:14px 0 4px;margin:0}
 
-/* Pricing / Bundle: crisp obsidian panel, no glowing orbs */
-.pricing-shell{
-  border:1px solid var(--line-strong);
-  border-radius:10px;
-  background:linear-gradient(180deg,#10131b,var(--surface) 45%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-  overflow:hidden;
-}
-.bundle-grid{
+/* 3-card pricing grid */
+.pricing-grid{
   display:grid;
-  grid-template-columns:1.25fr .85fr;
-  gap:0;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
 }
-.bundle-main{padding:42px 44px}
-.bundle-main h2{
-  font-size:clamp(34px,4.2vw,52px);
-  line-height:1.04;
-  letter-spacing:-.045em;
-  font-weight:800;
-  margin:0 0 16px;
-}
-.bundle-main p.desc{
-  max-width:540px;
-  color:var(--sub);
-  line-height:1.68;
-  font-size:15px;
-  margin:0;
-}
-.amount{display:flex;gap:12px;align-items:baseline;margin-top:24px}
-.amount strong{font-size:48px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.amount s{font-size:19px;color:var(--dim);font-variant-numeric:tabular-nums}
-.amount-note{display:block;font-size:12.5px;color:var(--sub);margin-top:8px}
-.bundle-side{
-  padding:42px 36px;
-  border-left:1px solid var(--line);
-  background:rgba(7,8,10,.45);
+.price-card{
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  box-shadow:var(--sheen);
+  padding:30px 28px 28px;
   display:flex;
   flex-direction:column;
-  justify-content:center;
+  min-width:0;
 }
-.bundle-side ul{
-  list-style:none;
-  margin:14px 0 24px;
-  padding:0;
-  display:grid;
-  gap:11px;
-  font-size:14px;
-  line-height:1.5;
-  color:#d6dbe3;
+.price-card.featured{
+  border-color:rgba(245,176,98,.38);
+  background:linear-gradient(180deg,#12151e,var(--surface) 48%);
+  box-shadow:inset 0 1px 0 rgba(245,176,98,.18);
 }
-.bundle-side li::before{content:"\2713";color:var(--warm);margin-right:9px;font-weight:700}
-.bundle-side .btn+.btn{margin-top:10px}
-.pricing-foot{
-  border-top:1px solid var(--line);
-  padding:16px 44px;
+.price-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;
-  color:var(--sub);
-  background:rgba(7,8,10,.6);
+  gap:10px;
+  margin-bottom:14px;
 }
+.price-head .eyebrow{margin:0}
+.save-note{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--warm);
+}
+.price-card h3{
+  font-size:23px;
+  line-height:1.15;
+  letter-spacing:-.03em;
+  font-weight:750;
+  margin:0 0 10px;
+}
+.price-card .desc{
+  font-size:14px;
+  line-height:1.62;
+  color:var(--sub);
+  margin:0 0 22px;
+}
+.amount{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  margin-bottom:6px;
+}
+.amount strong{
+  font-size:40px;
+  font-weight:800;
+  letter-spacing:-.045em;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.amount s{
+  font-size:17px;
+  color:var(--dim);
+  font-variant-numeric:tabular-nums;
+}
+.amount-note{
+  display:block;
+  font-size:12.5px;
+  color:var(--dim);
+  min-height:20px;
+  margin-bottom:22px;
+}
+.price-list{
+  list-style:none;
+  margin:0 0 26px;
+  padding:20px 0 0;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:10px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:#d6dbe3;
+}
+.price-list li::before{content:"\2713";color:var(--warm);margin-right:9px;font-weight:700}
+.price-card .btn{margin-top:auto}
 
 /* FAQ */
 .faq{border-top:1px solid var(--line);max-width:860px}
@@ -761,9 +775,8 @@ code{
 .tools{padding:84px 20px 52px;text-align:center}
 .tools p{
   margin:0 0 14px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;
-  font-weight:600;
+  font-size:11.5px;
+  font-weight:700;
   letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--dim);
@@ -784,8 +797,8 @@ code{
 .foot a:hover{color:var(--txt)}
 
 @media(max-width:980px){
-  .two,.vol-matrix,.utility-strip,.logos-grid,.principles,.tech-matrix,.cur,.bundle-grid,.notes-strip{grid-template-columns:1fr}
-  .vol-col+.vol-col,.utility-item+.utility-item,.logos-col+.logos-col,.bundle-side,.notes-strip article+article{border-left:0;border-top:1px solid var(--line)}
+  .two,.vol-matrix,.utility-strip,.logos-grid,.principles,.tech-matrix,.cur,.pricing-grid,.notes-strip{grid-template-columns:1fr}
+  .vol-col+.vol-col,.utility-item+.utility-item,.logos-col+.logos-col,.notes-strip article+article{border-left:0;border-top:1px solid var(--line)}
   .principles article{border-right:0}
   .principles article:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
   .principles article:last-child{border-bottom:0}
@@ -805,8 +818,7 @@ code{
   .vol-spec-row{grid-template-columns:1fr;gap:4px}
   .utility-item{flex-direction:column;align-items:flex-start}
   .work{grid-template-columns:1fr}
-  .bundle-main,.bundle-side{padding:28px 22px}
-  .pricing-foot{padding:14px 22px}
+  .price-card{padding:24px 20px}
   .cur-vol{padding:22px 20px 12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -1329,32 +1341,56 @@ code{
 </section>
 
 <section class="wrap section" id="pricing">
-<div class="pricing-shell">
-<div class="bundle-grid">
-<div class="bundle-main">
-<p class="eyebrow warm">Complete bundle · Save $200</p>
-<h2>Get both volumes</h2>
-<p class="desc">Volume 2 covers fitting and registration, curvature, velocity fields, PDEs and the matrix methods behind them. Volume 1 covers point clouds, tracing, topology, subdivision and performance. Each volume stands on its own.</p>
-<div class="amount"><strong>$1,390</strong><s>$1,590</s></div>
-<span class="amount-note">$695 per volume — the same price returning customers pay for the second volume.</span>
+<div class="section-head">
+<p class="eyebrow warm">Pricing</p>
+<h2>Choose a volume, both, or a studio license</h2>
+<p>Each volume stands on its own. Returning customers who already own either volume get the other for $695.</p>
 </div>
-<div class="bundle-side">
-<p class="eyebrow">Included</p>
-<ul>
-<li>Volume 1: The Manifold of Morphology</li>
-<li>Volume 2: The Eigenveil of Entropy</li>
+<div class="pricing-grid">
+<article class="price-card">
+<div class="price-head"><p class="eyebrow">Individual</p></div>
+<h3>Single volume</h3>
+<p class="desc">Start with Volume 2 (<em>The Eigenveil of Entropy</em>) or Volume 1 (<em>The Manifold of Morphology</em>).</p>
+<div class="amount"><strong>$795</strong></div>
+<span class="amount-note">Existing customers: $695 for the other volume</span>
+<ul class="price-list">
+<li>Either Volume 1 (163 videos) or Volume 2 (151+ videos)</li>
 <li>4K video, scene files and course material</li>
-<li>Volume 2 chapters in development, as released</li>
+<li>In-development Volume 2 chapters included if you choose Vol. 2</li>
+<li>Individual license for one person</li>
+</ul>
+<a class="btn full" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20single%20volume%20purchase%20enquiry">Get a single volume</a>
+</article>
+
+<article class="price-card featured">
+<div class="price-head"><p class="eyebrow warm">Complete bundle</p><span class="save-note">Save $200</span></div>
+<h3>Both volumes</h3>
+<p class="desc">Volume 2’s matrix, curvature and field methods plus Volume 1’s topology, subdivision and VEX architecture.</p>
+<div class="amount"><strong>$1,390</strong><s>$1,590</s></div>
+<span class="amount-note">$695 per volume — same as returning-customer price</span>
+<ul class="price-list">
+<li>Volume 1: The Manifold of Morphology (complete)</li>
+<li>Volume 2: The Eigenveil of Entropy (11+ hrs now)</li>
+<li>4K video, scene files and course material for both</li>
+<li>All Volume 2 chapters in development, as released</li>
 </ul>
 <a class="btn primary full" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20complete%20bundle%20purchase%20enquiry">Get the complete bundle</a>
-<a class="btn full" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Studio &amp; team licensing</a>
-</div>
-</div>
-<div class="pricing-foot">
-<span>Single volume: $795</span>
-<span>Returning customers: $695</span>
-<span>Complete bundle: $1,390</span>
-</div>
+</article>
+
+<article class="price-card">
+<div class="price-head"><p class="eyebrow">Teams</p></div>
+<h3>Studio &amp; team</h3>
+<p class="desc">For VFX, animation and game studios licensing Pragmatic VEX for a team or department.</p>
+<div class="amount"><strong>Studio</strong></div>
+<span class="amount-note">Quoted by seat count and volumes needed</span>
+<ul class="price-list">
+<li>Multi-seat access for Volume 1, Volume 2, or both</li>
+<li>4K video, scene files and course material</li>
+<li>All Volume 2 chapters in development, as released</li>
+<li>Direct invoicing and studio procurement support</li>
+</ul>
+<a class="btn full" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Request studio licensing</a>
+</article>
 </div>
 </section>
 
