@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="only light" name="color-scheme"/>
+<meta name="darkreader-lock"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta name="pragmatic-preview-version" content="2026-12-23-launch-candidate"/>
+<title>Pragmatic VEX | Advanced Houdini VEX Courses</title>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="Production problems in Houdini, the mathematics that solves them, and the VEX that implements it." name="description"/>
+<link as="font" crossorigin="" href="fonts/inter-latin.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="fonts/jetbrains-mono-latin.woff2" rel="preload" type="font/woff2"/>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2')}
+
+:root{
+  --bg:#07080a;
+  --surface:#0c0e13;
+  --surface-2:#11141c;
+  --txt:#f4f4f6;
+  --sub:#b3bac6;
+  --dim:#8f97a5;
+  --line:rgba(255,255,255,.085);
+  --line-strong:rgba(255,255,255,.15);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.055);
+  --warm:#f5b062;
+  --warm-dim:rgba(245,176,98,.14);
+  --blue:#89c8ff;
+  --blue-dim:rgba(137,200,255,.12);
+  --radius:8px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--txt);
+  font-family:Inter,'Segoe UI',Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+img{max-width:100%}
+h1,h2,h3,h4,p{margin-top:0}
+code{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.88em;
+  color:#f5c589;
+  background:rgba(255,255,255,.045);
+  padding:1px 5px;
+  border-radius:4px;
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding-left:28px;padding-right:28px}
+.section{padding-top:96px}
+.section-head{max-width:760px;margin-bottom:40px}
+.eyebrow{
+  font-size:11.5px;
+  letter-spacing:.13em;
+  font-weight:700;
+  text-transform:uppercase;
+  color:var(--dim);
+  margin:0 0 12px;
+}
+.eyebrow.warm{color:var(--warm)}
+.eyebrow.blue{color:var(--blue)}
+.section-head h2{
+  font-size:clamp(30px,3.9vw,48px);
+  line-height:1.08;
+  letter-spacing:-.04em;
+  font-weight:750;
+  margin-bottom:14px;
+}
+.section-head p:not(.eyebrow){
+  font-size:16px;
+  line-height:1.68;
+  color:var(--sub);
+  margin:0;
+  max-width:680px;
+}
+
+/* Sticky frosted nav (Raycast surface restraint) */
+.site-nav{
+  position:sticky;
+  top:0;
+  z-index:40;
+  border-bottom:1px solid var(--line);
+  background:rgba(7,8,10,.82);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.nav-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:14px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  font-weight:850;
+  letter-spacing:.11em;
+  white-space:nowrap;
+}
+.brand-light{font-weight:350;margin-left:3px;opacity:.72}
+.brand-logo{
+  width:72px;
+  height:40px;
+  object-fit:contain;
+  display:block;
+  transform:translateY(-7px);
+  filter:url(#splash-remove-black);
+}
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--sub);
+}
+.nav-right a{transition:color .15s}
+.nav-right a:hover{color:var(--txt)}
+.nav-action{
+  padding:8px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:6px;
+  background:var(--surface);
+  color:var(--txt);
+  font-weight:600;
+  font-size:12.5px;
+  box-shadow:var(--sheen);
+  transition:border-color .15s,background .15s;
+}
+.nav-action:hover{border-color:rgba(245,176,98,.5);background:var(--surface-2);color:#fff}
+
+/* Hero */
+.hero{
+  padding-top:52px;
+  padding-bottom:34px;
+  text-align:center;
+  background:radial-gradient(ellipse 46% 42% at 50% 0%,rgba(245,176,98,.085),transparent 100%);
+}
+.hero .eyebrow{color:var(--warm);margin-bottom:14px}
+.hero h1{
+  font-size:clamp(54px,7.2vw,96px);
+  line-height:.92;
+  font-weight:850;
+  letter-spacing:-.065em;
+  margin:0 0 20px;
+}
+.hero h1 em{font-style:normal;color:var(--warm)}
+.hero .lead{
+  font-size:clamp(16px,1.8vw,19.5px);
+  color:var(--sub);
+  max-width:760px;
+  margin:0 auto 26px;
+  line-height:1.6;
+  font-weight:420;
+}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  padding:12px 20px;
+  border:1px solid var(--line-strong);
+  border-radius:6px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-weight:650;
+  font-size:13.5px;
+  letter-spacing:-.01em;
+  background:var(--surface);
+  color:var(--txt);
+  box-shadow:var(--sheen);
+  transition:border-color .15s,background .15s,filter .15s;
+}
+.btn:hover{border-color:rgba(255,255,255,.28);background:var(--surface-2)}
+.btn.primary{
+  background:var(--warm);
+  border-color:var(--warm);
+  color:#140d06;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
+}
+.btn.primary:hover{filter:brightness(1.07);border-color:var(--warm);background:var(--warm)}
+.btn.full{width:100%}
+
+/* Media contract (shared with media.js) */
+.media-slot{
+  position:relative;
+  aspect-ratio:16/9;
+  background:#050608;
+  min-width:0;
+  overflow:hidden;
+  border-radius:var(--radius);
+}
+.media-slot::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:4;
+}
+.video-cover{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  padding:0;
+  overflow:hidden;
+  color:#fff;
+  text-align:left;
+  border:0;
+  border-radius:inherit;
+  background:#07090d;
+}
+.video-cover img{width:100%;height:100%;display:block;object-fit:contain;background:#050608}
+.play{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:60px;
+  height:60px;
+  --pf:rgba(7,8,10,.56);
+  --ps:rgba(255,255,255,.88);
+  --pp:#fff;
+  pointer-events:none;
+  border-radius:50%;
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+}
+.play svg{display:block;width:100%;height:100%;overflow:visible}
+.video-cover:hover .play{--pf:var(--warm);--ps:var(--warm);--pp:#140d06}
+.media-slot iframe{display:block;width:100%;height:100%;border:0}
+.player-title{
+  position:absolute;
+  top:12px;
+  left:12px;
+  max-width:calc(100% - 72px);
+  padding:5px 10px;
+  border-radius:5px;
+  background:rgba(7,8,10,.72);
+  border:1px solid rgba(255,255,255,.08);
+  color:#f4f4f6;
+  font-size:12.5px;
+  font-weight:550;
+  line-height:1.4;
+  pointer-events:none;
+}
+.player-link,.player-reset{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  z-index:3;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:5px;
+  color:#fff;
+  background:rgba(7,8,10,.82);
+  font-size:18px;
+  opacity:0;
+}
+.player-link{display:none}
+.player-reset{right:12px;font-size:18px;opacity:1}
+.media-slot[data-state="error"] .player-link{display:grid;opacity:1}
+.media-slot[data-state="error"] .player-reset{right:48px}
+.media-status{font-size:12px;color:var(--sub);line-height:1.55;padding:9px 12px;margin:0;background:var(--surface)}
+.media-status:empty{display:none}
+
+/* Trailers + Author bar */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.author-bar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 24px;
+  color:var(--sub);
+  font-size:13.5px;
+  line-height:1.6;
+  padding:22px 0 44px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:44px;
+}
+.author-bar strong{color:var(--txt);font-weight:600}
+.author-bar a{color:var(--warm);font-weight:550}
+.author-bar a:hover{text-decoration:underline}
+
+/* Hairline Volume Comparison Grid */
+.vol-matrix{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--surface);
+  box-shadow:var(--sheen);
+}
+.vol-col{
+  padding:32px 32px 28px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.vol-col+.vol-col{border-left:1px solid var(--line)}
+.vol-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+  margin-bottom:16px;
+}
+.vol-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--sub);
+  margin-bottom:10px;
+}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dot.blue{background:var(--blue)}
+.dot.warm{background:var(--warm)}
+.vol-col h3{
+  font-size:26px;
+  line-height:1.14;
+  letter-spacing:-.035em;
+  font-weight:750;
+  margin:0 0 8px;
+}
+.vol-status{
+  font-size:12.5px;
+  color:var(--dim);
+  margin:0;
+}
+.vol-price{
+  flex:0 0 auto;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.vol-price b{display:block;font-size:30px;font-weight:750;letter-spacing:-.03em;line-height:1}
+.vol-price span{display:block;font-size:11.5px;color:var(--dim);margin-top:8px}
+.vol-price i{display:block;font-style:normal;font-size:15px;font-weight:650;color:var(--warm);margin-top:2px}
+.vol-say{
+  font-size:14.5px;
+  line-height:1.68;
+  color:var(--sub);
+  margin:0 0 22px;
+}
+.vol-specs{
+  margin:0 0 24px;
+  padding:0;
+  border-top:1px solid var(--line);
+}
+.vol-spec-row{
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:12px;
+  font-size:13px;
+  line-height:1.55;
+}
+.vol-spec-row dt{
+  font-size:12px;
+  font-weight:650;
+  color:var(--dim);
+  padding-top:1px;
+}
+.vol-spec-row dd{margin:0;color:#d6dbe3}
+.vol-foot{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.text-link{
+  font-size:12px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--warm);
+}
+.vol-col.v2 .text-link{color:var(--blue)}
+.text-link:hover{text-decoration:underline}
+
+/* Compact 2-column utility strip under volumes */
+.utility-strip{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--surface);
+  margin-top:16px;
+}
+.utility-item{
+  padding:18px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.utility-item+.utility-item{border-left:1px solid var(--line)}
+.utility-item b{display:block;font-size:14px;font-weight:650;color:var(--txt);margin-bottom:3px}
+.utility-item p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.5}
+.utility-item .btn{flex:0 0 auto;padding:9px 14px;font-size:12px;white-space:nowrap}
+
+/* Logos */
+.logos{padding-top:64px}
+.logos-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.logos-col{padding:32px 24px 28px;text-align:center}
+.logos-col+.logos-col{border-left:1px solid var(--line)}
+.logos-col h3{font-size:13px;font-weight:600;color:var(--sub);margin:0 0 4px}
+.logos-col small{display:block;font-size:11px;color:var(--dim);min-height:16px}
+.logo-img{display:flex;align-items:center;justify-content:center;padding-top:14px}
+.logo-img img{max-height:230px;max-width:100%;width:auto;height:auto;border-radius:6px;mix-blend-mode:screen;opacity:.88}
+
+/* Why Pragmatic VEX: 2x2 hairline matrix */
+.principles{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--surface);
+  box-shadow:var(--sheen);
+}
+.principles article{
+  padding:30px 32px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.principles article:nth-child(2n){border-right:0}
+.principles article:nth-last-child(-n+2){border-bottom:0}
+.principles h3{
+  font-size:19px;
+  line-height:1.25;
+  letter-spacing:-.025em;
+  font-weight:700;
+  margin:0 0 10px;
+}
+.principles p{
+  font-size:14.5px;
+  line-height:1.7;
+  color:var(--sub);
+  margin:0;
+}
+
+/* Applied Techniques: Raycast-style segmented filter + hairline spec matrix */
+.section-bar{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+  margin-bottom:32px;
+}
+.section-bar .section-head{margin-bottom:0}
+.segmented{
+  display:inline-flex;
+  padding:3px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+  gap:2px;
+}
+.segmented button{
+  border:0;
+  background:transparent;
+  color:var(--sub);
+  padding:7px 13px;
+  border-radius:5px;
+  font-size:12.5px;
+  font-weight:600;
+  transition:background .15s,color .15s;
+}
+.segmented button:hover{color:var(--txt)}
+.segmented button[aria-pressed="true"]{
+  background:var(--surface-2);
+  color:var(--txt);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.4);
+}
+.tech-matrix{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.tech-cell{
+  background:var(--surface);
+  padding:26px 28px 24px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  transition:background .15s;
+}
+.tech-cell:hover{background:#0f1219}
+.tech-cell[hidden]{display:none}
+.tech-cell.is-lead{grid-column:1/-1;background:linear-gradient(180deg,#0f131b,var(--surface))}
+.tech-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:11.5px;
+  font-weight:650;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--dim);
+  margin-bottom:14px;
+}
+.tech-vol{display:inline-flex;align-items:center;gap:7px}
+.tech-dev{color:var(--warm);letter-spacing:.02em;text-transform:none;font-weight:600}
+.tech-cell h3{
+  font-size:19px;
+  line-height:1.22;
+  letter-spacing:-.025em;
+  font-weight:700;
+  margin:0 0 10px;
+  color:var(--txt);
+}
+.tech-cell.is-lead h3{font-size:clamp(22px,2.5vw,28px)}
+.tech-cell p{
+  font-size:13.8px;
+  line-height:1.68;
+  color:var(--sub);
+  margin:0 0 16px;
+  max-width:740px;
+}
+.tech-terms{
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.06);
+  font-size:12px;
+  line-height:1.6;
+  color:var(--dim);
+}
+
+/* Lesson rows */
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:40px;
+  align-items:center;
+  padding:44px 0;
+  border-bottom:1px solid var(--line);
+}
+.row h3{
+  font-size:24px;
+  line-height:1.18;
+  letter-spacing:-.03em;
+  font-weight:700;
+  margin:0 0 12px;
+}
+.row p:not(.eyebrow){
+  font-size:15px;
+  line-height:1.7;
+  color:var(--sub);
+  margin:0 0 14px;
+}
+.row p:last-child{margin-bottom:0}
+.row .still{margin:18px 0 0}
+.row .still img{
+  display:block;
+  width:100%;
+  border-radius:6px;
+  border:1px solid var(--line);
+}
+.row .still figcaption{margin-top:7px;font-size:12px;color:var(--dim)}
+.row .credits{
+  font-size:13px;
+  line-height:1.72;
+  color:var(--dim);
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  margin-top:16px;
+}
+.row .credits em{color:var(--sub)}
+
+/* Three-column production notes strip */
+.notes-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--surface);
+  margin-top:44px;
+}
+.notes-strip article{padding:24px 26px}
+.notes-strip article+article{border-left:1px solid var(--line)}
+.notes-strip h3{font-size:16px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.notes-strip p{font-size:13.5px;line-height:1.65;color:var(--sub);margin:0}
+
+/* Instructor work cards */
+.work{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  margin-top:40px;
+}
+.work h3{font-size:16.5px;font-weight:680;letter-spacing:-.015em;margin:14px 0 6px}
+.work p{font-size:13.5px;line-height:1.62;color:var(--sub);margin:0}
+
+/* Curriculum */
+.cur{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cur-vol{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:var(--sheen);
+  padding:28px 28px 16px;
+}
+.cur-vol h3{font-size:24px;letter-spacing:-.035em;font-weight:750;margin:0 0 6px}
+.cur-vol .meta{
+  font-size:12.5px;
+  color:var(--dim);
+  margin:0 0 20px;
+}
+.grp{border-top:1px solid var(--line);padding:16px 0 14px}
+.grp h4{font-size:14.5px;font-weight:680;letter-spacing:-.01em;margin:0 0 8px;color:var(--txt)}
+.grp ul{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.62;color:var(--sub)}
+.grp li{margin-bottom:4px;padding-left:12px;position:relative}
+.grp li::before{content:"·";position:absolute;left:0;color:var(--dim);font-weight:700}
+.grp.dev{
+  background:rgba(245,176,98,.045);
+  border:1px solid rgba(245,176,98,.2);
+  border-radius:6px;
+  padding:16px 18px 12px;
+  margin:8px 0 14px;
+}
+.grp.dev h4{color:var(--warm)}
+.grp.dev p{font-size:12.5px;line-height:1.58;color:var(--sub);margin:0 0 10px}
+.grp.dev ul{color:#d2c5b3}
+.thanks{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding:14px 0 4px;margin:0}
+
+/* 3-card pricing grid */
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+.price-card{
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  box-shadow:var(--sheen);
+  padding:30px 28px 28px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.price-card.featured{
+  border-color:rgba(245,176,98,.38);
+  background:linear-gradient(180deg,#12151e,var(--surface) 48%);
+  box-shadow:inset 0 1px 0 rgba(245,176,98,.18);
+}
+.price-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+.price-head .eyebrow{margin:0}
+.save-note{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--warm);
+}
+.price-card h3{
+  font-size:23px;
+  line-height:1.15;
+  letter-spacing:-.03em;
+  font-weight:750;
+  margin:0 0 10px;
+}
+.price-card .desc{
+  font-size:14px;
+  line-height:1.62;
+  color:var(--sub);
+  margin:0 0 22px;
+}
+.amount{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  margin-bottom:6px;
+}
+.amount strong{
+  font-size:40px;
+  font-weight:800;
+  letter-spacing:-.045em;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.amount s{
+  font-size:17px;
+  color:var(--dim);
+  font-variant-numeric:tabular-nums;
+}
+.amount-note{
+  display:block;
+  font-size:12.5px;
+  color:var(--dim);
+  min-height:20px;
+  margin-bottom:22px;
+}
+.price-list{
+  list-style:none;
+  margin:0 0 26px;
+  padding:20px 0 0;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:10px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:#d6dbe3;
+}
+.price-list li::before{content:"\2713";color:var(--warm);margin-right:9px;font-weight:700}
+.price-card .btn{margin-top:auto}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{
+  cursor:pointer;
+  font-size:15.5px;
+  font-weight:650;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--dim);font-size:19px;font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{color:var(--sub);font-size:14.5px;line-height:1.72;margin:12px 0 0;max-width:760px}
+
+/* Made with + Footer */
+.tools{padding:84px 20px 52px;text-align:center}
+.tools p{
+  margin:0 0 14px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--dim);
+}
+.tools img{width:min(480px,100%);height:auto;filter:url(#brand-background-key) grayscale(1);opacity:.6}
+.foot{
+  border-top:1px solid var(--line);
+  padding:26px 28px;
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:var(--dim);
+}
+.foot a:hover{color:var(--txt)}
+
+@media(max-width:980px){
+  .two,.vol-matrix,.utility-strip,.logos-grid,.principles,.tech-matrix,.cur,.pricing-grid,.notes-strip{grid-template-columns:1fr}
+  .vol-col+.vol-col,.utility-item+.utility-item,.logos-col+.logos-col,.notes-strip article+article{border-left:0;border-top:1px solid var(--line)}
+  .principles article{border-right:0}
+  .principles article:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .principles article:last-child{border-bottom:0}
+  .row{grid-template-columns:1fr;gap:22px;padding:34px 0}
+  .work{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .nav-inner{padding:12px 20px}
+  .brand-logo{width:56px;height:32px;transform:translateY(-6px)}
+  .brand{font-size:12px}
+  .nav-right a:not(.nav-action){display:none}
+  .wrap{padding-left:20px;padding-right:20px}
+  .section{padding-top:68px}
+  .vol-col{padding:24px 20px}
+  .vol-top{flex-direction:column;gap:12px}
+  .vol-price{text-align:left}
+  .vol-spec-row{grid-template-columns:1fr;gap:4px}
+  .utility-item{flex-direction:column;align-items:flex-start}
+  .work{grid-template-columns:1fr}
+  .price-card{padding:24px 20px}
+  .cur-vol{padding:22px 20px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" height="0" width="0" style="position:absolute"><defs>
+<symbol id="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" style="fill:var(--pf);stroke:var(--ps);stroke-width:1"/><path d="M26 21 L44 32 L26 43 Z" style="fill:var(--pp)"/></symbol>
+<filter color-interpolation-filters="sRGB" height="100%" id="splash-remove-black" width="100%" x="0" y="0"><feColorMatrix in="SourceGraphic" result="blackKey" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 7 7 0 0"/><feComposite in="SourceGraphic" in2="blackKey" operator="in"/></filter>
+<filter color-interpolation-filters="sRGB" height="100%" id="brand-background-key" width="100%" x="0" y="0"><feColorMatrix in="SourceGraphic" result="difference" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .3333333333 .3333333333 .3333333333 0 -.0784313725"/><feComponentTransfer in="difference" result="mask"><feFuncA intercept="0" slope="10000" type="linear"/></feComponentTransfer><feComposite in="SourceGraphic" in2="mask" operator="in" result="foreground"/><feFlood flood-color="#07080a" result="page"/><feMerge><feMergeNode in="page"/><feMergeNode in="foreground"/></feMerge></filter>
+</defs></svg>
+
+<header class="site-nav">
+<div class="nav-inner">
+<a aria-label="Pragmatic VFX" class="brand" href="#top">
+<img alt="" class="brand-logo" height="40" src="assets/pragmatic-splash-logo.png" width="72"/>
+<span>PRAGMATIC<span class="brand-light">VFX</span></span>
+</a>
+<nav class="nav-right">
+<a href="#volumes">Volumes</a>
+<a href="#techniques">Techniques</a>
+<a href="#lessons">Lessons</a>
+<a href="#curriculum">Curriculum</a>
+<a href="#instructor">Instructor</a>
+<a class="nav-action" href="#pricing">Pricing</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero wrap" id="top">
+<p class="eyebrow">Learn the method behind the result</p>
+<h1>PRAGMATIC <em>VEX</em></h1>
+<p class="lead">Learn to solve challenging geometry and FX problems, understand the limitations of existing tools, and develop custom solutions when you need more control, better performance, or different results.</p>
+<div class="actions">
+<a class="btn primary" href="#pricing">Get both volumes ($1,390)</a>
+<a class="btn" href="#volumes">Explore both volumes ↓</a>
+</div>
+</section>
+
+<section class="wrap" id="volumes">
+<div aria-label="Course trailers" class="two">
+<div class="media-slot">
+<button aria-label="Play Volume 2 trailer" class="video-cover" data-title="Volume 2 · The Eigenveil of Entropy" data-video="NO5lN3K_7YM" type="button">
+<img alt="Volume 2 trailer" decoding="async" height="720" src="https://i.ytimg.com/vi/NO5lN3K_7YM/maxresdefault.jpg" width="1280"/>
+<span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span>
+</button>
+</div>
+<div class="media-slot">
+<button aria-label="Play Volume 1 trailer" class="video-cover" data-title="Volume 1 · The Manifold of Morphology" data-video="yE4VZfeSb20" type="button">
+<img alt="Volume 1 trailer" decoding="async" height="720" src="https://i.ytimg.com/vi/yE4VZfeSb20/maxresdefault.jpg" width="1280"/>
+<span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span>
+</button>
+</div>
+</div>
+
+<div class="author-bar">
+<span>Created by <strong>Yunus “animatrix” Balcioglu</strong></span>
+<span>Senior FX Technical Director · <strong>Industrial Light &amp; Magic</strong> | <strong>MPC</strong> | <strong>EA BioWare</strong></span>
+<a href="#instructor">View FX Showreel</a>
+</div>
+
+<div class="vol-matrix">
+<article class="vol-col v2">
+<div class="vol-top">
+<div>
+<div class="vol-label"><span class="dot blue"></span>Volume 2 · Houdini 22</div>
+<h3>The Eigenveil of Entropy</h3>
+<p class="vol-status">151 videos · 11+ hours available now · 4K · More chapters in development</p>
+</div>
+<div aria-label="Price $795; existing customers $695" class="vol-price">
+<b>$795</b>
+<span>Existing customers</span>
+<i>$695</i>
+</div>
+</div>
+<p class="vol-say">Decompose velocity fields into divergence-free, curl-free and harmonic parts, and analyze strain and deformation tensors for fluids and MPM. Compute principal curvature directly on SDFs, heightfields and OpenSubdiv limit surfaces, and extract custom rigid or affine transforms with SVD and polar decomposition in VEX.</p>
+<dl class="vol-specs">
+<div class="vol-spec-row"><dt>Decompositions</dt><dd>Best-fit planes, oriented bounding boxes, rigid transform matching, SVD, PCA, eigendecomposition</dd></div>
+<div class="vol-spec-row"><dt>Geometry &amp; shape</dt><dd>Jacobians, Hessians, shape operator, SDF &amp; heightfield curvature, shape index, geodesic distance</dd></div>
+<div class="vol-spec-row"><dt>Fields &amp; dynamics</dt><dd>Velocity-gradient &amp; deformation tensors, Helmholtz decomposition, linear solvers</dd></div>
+</dl>
+<div class="vol-foot">
+<a class="text-link" href="#curriculum">Full curriculum ↓</a>
+<a class="text-link" href="#techniques">Volume 2 techniques ↓</a>
+</div>
+</article>
+
+<article class="vol-col v1">
+<div class="vol-top">
+<div>
+<div class="vol-label"><span class="dot warm"></span>Volume 1 · Houdini 21</div>
+<h3>The Manifold of Morphology</h3>
+<p class="vol-status">163 videos · 15+ hours · 4K · Complete</p>
+</div>
+<div aria-label="Price $795; existing customers $695" class="vol-price">
+<b>$795</b>
+<span>Existing customers</span>
+<i>$695</i>
+</div>
+</div>
+<p class="vol-say">Implement Catmull-Clark subdivision, trace contour lines directly on subdivision limit surfaces, and create sea and pool caustics in VEX.</p>
+<dl class="vol-specs">
+<div class="vol-spec-row"><dt>Surfaces</dt><dd>Catmull-Clark in VEX, adaptive subdivision, OpenSubdiv limit surfaces &amp; boundary rules</dd></div>
+<div class="vol-spec-row"><dt>Fields &amp; topology</dt><dd>Gradient descent, isolines &amp; streamlines, half-edges, sea &amp; pool caustics, point relaxation</dd></div>
+<div class="vol-spec-row"><dt>VEX architecture</dt><dd>Multithreaded geometry creation, <code>pgfind</code> lookups, custom fusing, profiling</dd></div>
+</dl>
+<div class="vol-foot">
+<a class="text-link" href="#curriculum">Full curriculum ↓</a>
+<a class="text-link" href="#lessons">Watch 7 lesson excerpts ↓</a>
+</div>
+</article>
+</div>
+
+<div class="utility-strip">
+<div class="utility-item">
+<div><b>Already own either volume?</b><p>Get the other volume for $695, your returning-customer price.</p></div>
+<a class="btn" href="#pricing">Returning price · $695</a>
+</div>
+<div class="utility-item">
+<div><b>Buying for a studio or team?</b><p>Individual purchases cover one person. Studios and teams are licensed separately.</p></div>
+<a class="btn" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Studio &amp; team licensing</a>
+</div>
+</div>
+</section>
+
+<section class="wrap logos" id="adoption">
+<div class="logos-grid">
+<div class="logos-col">
+<h3>Companies that have purchased Pragmatic VEX</h3>
+<small aria-hidden="true">&nbsp;</small>
+<div class="logo-img"><img alt="Companies that have purchased Pragmatic VEX" loading="lazy" src="https://pragmatic-vfx.com/companies7.png"/></div>
+</div>
+<div class="logos-col">
+<h3>Where individual customers work</h3>
+<small>Not a studio purchase or endorsement.</small>
+<div class="logo-img"><img alt="Workplaces of individual Pragmatic VEX customers" loading="lazy" src="https://pragmatic-vfx.com/artists7.png"/></div>
+</div>
+</div>
+</section>
+
+<section class="wrap section" id="why">
+<div class="section-head">
+<p class="eyebrow warm">Approach</p>
+<h2>From SIGGRAPH papers to working VEX</h2>
+<p>Nothing here is taught for its own sake. Each topic starts from a production problem, finds the mathematics that solves it, and ends as working VEX. Along the way the decompositions, tensors and differential operators become what dot and cross products already are to you: tools you think with.</p>
+</div>
+<div class="principles">
+<article>
+<h3>Problem first</h3>
+<p>Nobody needs a shape operator. You need the curvature of a heightfield, and the shape operator is how you get it. Hashing appears because points have to be matched back to their originals after subdivision, not because hashing is a topic. Everything is introduced that way round.</p>
+</article>
+<article>
+<h3>Everything works on a box</h3>
+<p>The examples are production geometry: a head mesh that gets adaptive cracks, not a grid or a Möbius strip. A character mesh shows the problems a box never will, and brute force does not get you past them. You also end up with something worth looking at.</p>
+</article>
+<article>
+<h3>When the stock tool is not enough</h3>
+<p>Too slow, not accurate enough, or missing the one thing the shot needs. You build the replacement and see where it wins, like an adaptive subdivision that cooks in seconds at levels where the stock node is no longer usable.</p>
+</article>
+<article>
+<h3>Know what Houdini is really doing</h3>
+<p><code>nearpoints()</code> is not the faster lookup many people take it for; it calls <code>pcfind()</code> underneath. <code>pgfind()</code> is explained from how it works inside. Lessons test assumptions, profile the code, and show the practices that hold up in production.</p>
+</article>
+</div>
+</section>
+
+<section class="wrap section" id="techniques">
+<div class="section-bar">
+<div class="section-head">
+<p class="eyebrow">Applied techniques</p>
+<h2>What the math builds in Houdini</h2>
+<p>Thirteen curriculum-backed problems across Volume 2 and Volume 1, each paired with the mathematical method and the VEX implementation.</p>
+</div>
+<div aria-label="Filter applied techniques by volume" class="segmented" role="group">
+<button aria-pressed="true" data-filter="all" type="button">All (13)</button>
+<button aria-pressed="false" data-filter="v2" type="button">Volume 2 (8)</button>
+<button aria-pressed="false" data-filter="v1" type="button">Volume 1 (5)</button>
+</div>
+</div>
+
+<div class="tech-matrix" id="tech-grid">
+<article class="tech-cell is-lead" data-vol="v2">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot blue"></span>Volume 2 · Velocity fields</span>
+<span class="tech-dev">Solver chapters in development</span>
+</div>
+<h3>Decompose a velocity field</h3>
+<p>Use Helmholtz decomposition to separate a velocity field into divergence-free, curl-free and harmonic components, subject to the boundary conditions. Compute the velocity-gradient tensor and analyze the deformation gradient in MPM. The solver chapters in development cover field reconstruction from divergence and curl.</p>
+<div class="tech-terms">Velocity-gradient tensor · Helmholtz decomposition · Deformation gradient · Curl · Divergence · Linear solvers</div>
+</article>
+
+<article class="tech-cell" data-vol="v2">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot blue"></span>Volume 2 · Curvature</span>
+</div>
+<h3>Compute curvature directly from SDFs and heightfields</h3>
+<p>Compute principal curvatures and directions directly from SDF and heightfield derivatives using the shape operator. In FLIP simulations, use surface SDF curvature to identify regions for whitewater generation or modify fluid behavior as a function of local surface shape. Avoid the discretization error, computation time and memory overhead of converting volumes to meshes and back.</p>
+<div class="tech-terms">Hessian · Shape operator · Shape index · SDF · Heightfields</div>
+</article>
+
+<article class="tech-cell" data-vol="v2">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot blue"></span>Volume 2 · Fitting &amp; bounds</span>
+</div>
+<h3>Compute best-fit lines and planes directly</h3>
+<p>Compute least-squares lines and planes from the covariance matrix of a point cloud. The eigenvector associated with the largest eigenvalue gives the best-fit line direction, while the smallest gives the best-fit plane normal. Both pass through the centroid. Use principal axes to construct oriented bounding boxes and cylinders, and examine temporal consistency of their orientation.</p>
+<div class="tech-terms">Covariance · PCA · EVD · SVD · OBB / OBC</div>
+</article>
+
+<article class="tech-cell" data-vol="v2">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot blue"></span>Volume 2 · Vector fields</span>
+</div>
+<h3>Analyze deformation and rotation within a flow</h3>
+<p>Split the velocity-gradient tensor into its symmetric strain-rate tensor and antisymmetric spin tensor. Compute principal strain rates, principal strain directions and vorticity. Evaluate the Q-criterion and λ₂ criterion for vortex identification.</p>
+<div class="tech-terms">Velocity gradient · Strain · Vorticity · Q-criterion · λ₂ criterion</div>
+</article>
+
+<article class="tech-cell" data-vol="v2">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot blue"></span>Volume 2 · Transformations</span>
+</div>
+<h3>Extract transformations from point clouds</h3>
+<p>Recover the translation, rotation and non-uniform scale relating two sets of corresponding points, with control over which transformation components are retained. Solve for an arbitrary linear transformation between point clouds when rotation and scale alone are insufficient.</p>
+<div class="tech-terms">SVD · Polar decomposition · Least squares · Affine transformations</div>
+</article>
+
+<article class="tech-cell" data-vol="v2">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot blue"></span>Volume 2 · Oceans</span>
+<span class="tech-dev">In development</span>
+</div>
+<h3>Inverse ocean spectrum for fluid simulations</h3>
+<p>Numerically invert ocean-spectrum displacement to transform collision geometry into the undisplaced space in which the fluid simulation runs. Account for both horizontal and vertical displacement so the simulated fluid aligns with the colliders when the ocean spectrum is reapplied.</p>
+<div class="tech-terms">Ocean spectrum · Numerical inversion · Collision geometry</div>
+</article>
+
+<article class="tech-cell" data-vol="v2">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot blue"></span>Volume 2 · Numerical reconstruction</span>
+<span class="tech-dev">In development</span>
+</div>
+<h3>Reconstruct fields from their derivatives</h3>
+<p>Recover height values from a prescribed gradient field by solving a discrete Poisson system with the Linear Solver SOP and suitable constraints. Study discrete Laplacian systems for attribute interpolation and minimal-surface problems, as well as vector-field reconstruction from divergence and curl.</p>
+<div class="tech-terms">Grad / div / curl · Laplacian · Linear solvers · Helmholtz</div>
+</article>
+
+<article class="tech-cell" data-vol="v2">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot blue"></span>Volume 2 · FLIP fluids</span>
+<span class="tech-dev">In development</span>
+</div>
+<h3>Anisotropy-aware FLIP sheet refinement</h3>
+<p>Use local anisotropy in the particle distribution to refine undersampled thin fluid sheets and fill gaps in FLIP simulations.</p>
+<div class="tech-terms">FLIP · Anisotropy · Particle refinement · Gap filling</div>
+</article>
+
+<article class="tech-cell" data-vol="v1">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot warm"></span>Volume 1 · Subdivision</span>
+</div>
+<h3>Implement adaptive Catmull-Clark subdivision</h3>
+<p>Implement Catmull-Clark subdivision in VEX and refine selected regions of a mesh rather than increasing the subdivision level everywhere. Evaluate the OpenSubdiv limit surface to place the adaptively subdivided points on the smooth surface.</p>
+<div class="tech-terms">Catmull-Clark · Adaptive subdivision · OpenSubdiv · Boundary rules</div>
+</article>
+
+<article class="tech-cell" data-vol="v1">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot warm"></span>Volume 1 · Gradients</span>
+</div>
+<h3>Geodesic gradients for surface-following displacement</h3>
+<p>Compute geodesic distance gradients directly on polygonal surfaces to determine local displacement directions toward or away from cuts and tears. Unlike a straight cut, a curved or branching cut has no single opening direction. The gradient provides a direction at each point for surface-following motion, such as retracting skin around an incision, pulling cloth away from a tear, or opening and closing branching fractures, as in the adaptive fracture synthesis technique developed for <em>X-Men: Dark Phoenix</em>.</p>
+<div class="tech-terms">Geodesic distance · Attribute gradients · Directional fields · Fracture control</div>
+</article>
+
+<article class="tech-cell" data-vol="v1">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot warm"></span>Volume 1 · Performance</span>
+</div>
+<h3>Multithreaded geometry generation in VEX</h3>
+<p>Structure geometry-generation operations for parallel execution in VEX. Decouple operations into separate stages, use hashing for point matching and profile the implementation to identify performance bottlenecks.</p>
+<div class="tech-terms">Multithreading · Operator decoupling · Hashing · Profiling</div>
+</article>
+
+<article class="tech-cell" data-vol="v1">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot warm"></span>Volume 1 · Topology</span>
+</div>
+<h3>Custom geometry fusing in VEX</h3>
+<p>Implement custom point fusing in VEX with control over attribute interpolation when points are merged. Preserve attribute data and group membership while modifying the mesh topology.</p>
+<div class="tech-terms">Point fusing · Topology · Attribute interpolation · Group preservation</div>
+</article>
+
+<article class="tech-cell" data-vol="v1">
+<div class="tech-meta">
+<span class="tech-vol"><span class="dot warm"></span>Volume 1 · Point clouds</span>
+</div>
+<h3>Surface point relaxation and packing</h3>
+<p>Relax points on arbitrary polygonal surfaces to improve the uniformity of their distribution. Use self-proximity analysis to account for nearby regions of the surface when relaxing points and improving packing.</p>
+<div class="tech-terms">Point relaxation · Surface sampling · Self-proximity · Point packing</div>
+</article>
+</div>
+</section>
+
+<section class="wrap section" id="lessons">
+<div class="section-head">
+<p class="eyebrow warm">Volume 1 · Houdini 21</p>
+<h2>Inside the lessons</h2>
+<p>Seven excerpts from the course, and the production problem behind each one.</p>
+</div>
+<div class="rows">
+<div class="row">
+<div class="media-slot"><button aria-label="Play Gradient Descent · 3D" class="video-cover" data-title="Gradient Descent · 3D" data-video="X1_FrgXfATQ" type="button"><img alt="Gradient Descent 3D lesson frame" decoding="async" height="1080" loading="lazy" src="assets/X1_FrgXfATQ.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>Trace anything over a surface</h3><p>Follow a gradient across a mesh and you have the basis for water drops running down geometry, directions flowing over a character, or lightning crawling over a body, as built for Storm descending from the sky in <em>X-Men: Apocalypse</em>.</p><figure class="still"><img alt="Storm with lightning on her arms in X-Men: Apocalypse" loading="lazy" src="assets/storm-apocalypse.jpg"/><figcaption>Storm, <em>X-Men: Apocalypse</em></figcaption></figure></div>
+</div>
+
+<div class="row">
+<div class="media-slot"><button aria-label="Play Gradient Descent · Planar" class="video-cover" data-title="Gradient Descent · Planar" data-video="cwlrnmgyf-4" type="button"><img alt="Gradient Descent Planar lesson frame" decoding="async" height="1080" loading="lazy" src="assets/cwlrnmgyf-4.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>From a scalar to a direction</h3><p>Start with a value on the geometry, such as geodesic distance, and ask how to turn it into a direction. That gradient is computed on the geometry itself. Contour lines come from the same result, because they run at right angles to it.</p><figure class="still"><img alt="Jean Grey with glowing cracks across her face in X-Men: Dark Phoenix" loading="lazy" src="assets/jean-grey-dark-phoenix.jpg"/><figcaption>Jean Grey, <em>X-Men: Dark Phoenix</em></figcaption></figure></div>
+</div>
+
+<div class="row">
+<div class="media-slot"><button aria-label="Play Gradient Descent · Heightfields" class="video-cover" data-title="Gradient Descent · Heightfields" data-video="TFaPW_jZtWc" type="button"><img alt="Gradient Descent Heightfields lesson frame" decoding="async" height="1080" loading="lazy" src="assets/TFaPW_jZtWc.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>Heightfields, without converting them</h3><p>Converting a heightfield to polygons is slow, heavy on memory and tied to the resolution. Here the same tracing samples the heightfield volume directly.</p></div>
+</div>
+
+<div class="row">
+<div class="media-slot"><button aria-label="Play Catmull-Clark Subdivision" class="video-cover" data-title="Catmull-Clark Subdivision" data-video="CsR09ohdO0A" type="button"><img alt="Catmull-Clark Subdivision lesson frame" decoding="async" height="1080" loading="lazy" src="assets/CsR09ohdO0A-1920.png" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>Built from the rules up</h3><p>Face points, edge points, vertex points and the new topology, written out in VEX. Once the rules are yours, adaptivity and boundary handling go in where the stock node offers none.</p></div>
+</div>
+
+<div class="row">
+<div class="media-slot"><button aria-label="Play OpenSubdiv Patches in VEX" class="video-cover" data-title="OpenSubdiv Patches in VEX" data-video="28ZWIumhwZA" type="button"><img alt="OpenSubdiv Patches in VEX lesson frame" decoding="async" height="1080" loading="lazy" src="assets/28ZWIumhwZA.png" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>The documentation is a starting point</h3><p>Where a VEX function already does the job, the lesson shows what it returns and what it does underneath. Here that is <code>osd_patches()</code> and the patches behind each face of a subdivision hull.</p></div>
+</div>
+
+<div class="row">
+<div class="media-slot"><button aria-label="Play Moving Points to the Limit Surface" class="video-cover" data-title="Moving Points to the Limit Surface" data-video="_kw54o19Y2Q" type="button"><img alt="Moving Points to the Limit Surface lesson frame" decoding="async" height="1080" loading="lazy" src="assets/_kw54o19Y2Q-1920.png" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>Each lesson builds on the last</h3><p>Topics run in sequence and get harder as they go. The subdivision and patch lessons lead here: points placed on the limit surface itself.</p></div>
+</div>
+
+<div class="row">
+<div class="media-slot"><button aria-label="Play Isolines on the Limit Surface" class="video-cover" data-title="Isolines on the Limit Surface" data-video="8T4wDpx_4bc" type="button"><img alt="Isolines on the Limit Surface lesson frame" decoding="async" height="1080" loading="lazy" src="assets/8T4wDpx_4bc.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>And ends in a tool</h3><p>Isolines drawn directly on the limit surface, using the evaluation built in the lessons before it. Production tips are worked into the implementation as it goes.</p></div>
+</div>
+</div>
+
+<div class="notes-strip">
+<article><p class="eyebrow">Before recording</p><h3>Planned and tested</h3><p>Every topic is worked out in advance. There is no live debugging and no thinking out loud about what to try next.</p></article>
+<article><p class="eyebrow">In the edit</p><h3>Edited for your time</h3><p>Cooking and waiting are cut. Typing, node layout and navigation run at 2 to 5 times speed wherever nothing is being explained.</p></article>
+<article><p class="eyebrow">Level</p><h3>Starts past the basics</h3><p>Basic Houdini and VEX are assumed. No lesson explains strings or how to call a function.</p></article>
+</div>
+</section>
+
+<section class="wrap section" id="instructor">
+<div class="section-head">
+<p class="eyebrow">Instructor</p>
+<h2>Yunus “animatrix” Balcioglu</h2>
+</div>
+<div class="row" style="border-top:1px solid var(--line)">
+<div class="media-slot"><button aria-label="Play FX Showreel" class="video-cover" data-title="FX Showreel" data-video="WRpX8zNwbUI" type="button"><img alt="FX showreel frame" decoding="async" height="800" loading="lazy" src="assets/WRpX8zNwbUI-1920.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div>
+<p class="eyebrow warm">Senior FX Technical Director · ILM | MPC | EA BioWare</p>
+<h3>Feature film FX, taught at the level it is done</h3>
+<p>The methods taught in Pragmatic VEX were developed and used on feature film productions. The courses are for Houdini users who want that level of control over geometry, fields, deformation and their own tools.</p>
+<p class="credits"><em>The Lord of the Rings: The Rings of Power</em>, <em>Marvel’s Eternals</em>, <em>Star Wars: The Rise of Skywalker</em>, <em>X-Men: Dark Phoenix</em>, <em>X-Men: Apocalypse</em>, <em>Aquaman</em>, <em>Alien: Covenant</em>, <em>Pirates of the Caribbean: Dead Men Tell No Tales</em>, <em>Justice League</em> and more.</p>
+</div>
+</div>
+<div class="work">
+<article>
+<div class="media-slot"><button aria-label="Play Adaptive Fracture Synthesis" class="video-cover" data-title="Adaptive Fracture Synthesis" data-video="102sG5cjDiA" type="button"><img alt="Adaptive Fracture Synthesis" loading="lazy" src="assets/8kN5ruz0teY.jpg"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<h3>Adaptive Fracture Synthesis</h3>
+<p>Built for <em>X-Men: Dark Phoenix</em> and presented at Houdini Tokyo HIVE 2025: fracture driven by geodesics, eikonal gradients and OpenSubdiv limit-surface sampling.</p>
+</article>
+<article>
+<div class="media-slot"><button aria-label="Play Face Peeling Using KineFX" class="video-cover" data-title="Face Peeling Using KineFX" data-video="HryJBbNwqDw" type="button"><img alt="Face Peeling Using KineFX" loading="lazy" src="assets/Ob8b1c4P04g.jpg"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<h3>Face Peeling Using KineFX</h3>
+<p>Presented at Gamescom Asia 2022 in Singapore: procedural, art-directable polygon folding in VEX.</p>
+</article>
+<article>
+<div class="media-slot"><button aria-label="Play ASUS ProArt feature" class="video-cover" data-title="Create with ASUS ProArt" data-video="3Q5Rn86H_gE" type="button"><img alt="ASUS ProArt feature" loading="lazy" src="assets/3Q5Rn86H_gE.jpg"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<h3>ASUS ProArt feature</h3>
+<p>Pragmatic VEX was featured in the ASUS ProArt showcase series.</p>
+</article>
+</div>
+</section>
+
+<section class="wrap section" id="curriculum">
+<div class="section-head">
+<p class="eyebrow">Syllabus</p>
+<h2>Full curriculum</h2>
+</div>
+<div class="cur">
+<div class="cur-vol">
+<p class="eyebrow blue">Volume 2 · Houdini 22</p>
+<h3>The Eigenveil of Entropy</h3>
+<p class="meta">151 videos · 11+ hours available now · 4K · Planned total: 216 videos, 19 to 20 hours</p>
+<div class="grp"><h4>Linear algebra &amp; matrix decompositions</h4><ul>
+<li>Tensors, orthogonal and orthonormal matrices</li>
+<li>Eigenvalue decomposition (EVD), eigenvectors, diagonalization</li>
+<li>Singular value decomposition (SVD), principal component analysis (PCA)</li>
+<li>Polar decomposition, spectral analysis</li>
+<li>Pseudoinverse (Moore-Penrose), projection matrices</li>
+<li>Matrix norms, spectral norm</li>
+</ul></div>
+<div class="grp"><h4>Fitting &amp; principal analysis</h4><ul>
+<li>Linear least squares, best-fit line and plane</li>
+<li>Covariance matrix</li>
+<li>Principal axes, point cloud normal estimation</li>
+<li>Regression, dimensionality reduction</li>
+</ul></div>
+<div class="grp"><h4>Transformations &amp; registration</h4><ul>
+<li>Affine transformations</li>
+<li>Rigid transform extraction and matching: translation, rotation and non-uniform scale chosen separately</li>
+<li>Arbitrary linear transformation between two point clouds</li>
+<li>Iterative closest point (ICP), point cloud registration</li>
+</ul></div>
+<div class="grp"><h4>Bounding volumes &amp; convex hulls</h4><ul>
+<li>Oriented bounding box (OBB) and cylinder (OBC)</li>
+<li>Minimum volume box and cylinder, minimum area rectangle</li>
+<li>Temporal oriented bounding box and cylinder</li>
+<li>Rotating calipers, 2D and 3D convex hulls</li>
+</ul></div>
+<div class="grp"><h4>Curvature &amp; surface analysis</h4><ul>
+<li>First and second partial derivatives, Hessian</li>
+<li>First and second fundamental forms</li>
+<li>Shape operator (Weingarten map), smoothing the shape operator</li>
+<li>Principal curvatures and directions</li>
+<li>Mean, Gaussian and normal curvature, curvedness, shape index</li>
+<li>Curvature tensor</li>
+<li>Asymptotic lines and directions, extended past negative curvature and compared with principal directions</li>
+<li>Curvature directly on SDFs and heightfields, terrain analysis</li>
+</ul></div>
+<div class="grp"><h4>OpenSubdiv &amp; intrinsic surface methods</h4><ul>
+<li>OpenSubdiv derivatives, normals and intrinsic UVs</li>
+<li>Analytic curvature on the limit surface</li>
+<li>Exact mesh-to-limit-surface correspondence (<code>pointprimuv</code>, added to VEX at the author's request)</li>
+<li>Shape relaxation and smoothing</li>
+</ul></div>
+<div class="grp"><h4>Differential operators &amp; PDEs</h4><ul>
+<li>Gradient, divergence, curl, Laplacian</li>
+<li>Jacobian, gradient tensor, field transformations</li>
+<li>Finite differences, discrete Laplacian stencils, Gaussian derivatives</li>
+<li>Volume discretization, VDB analysis</li>
+<li>PDEs, biharmonic operator and equation</li>
+<li>Dirichlet and Neumann boundary conditions</li>
+<li>Helmholtz decomposition: divergence-free, curl-free and harmonic fields</li>
+</ul></div>
+<div class="grp"><h4>Flow &amp; deformation analysis</h4><ul>
+<li>Velocity gradient tensor, symmetric and anti-symmetric parts</li>
+<li>Strain, strain rate, vorticity and stress tensors</li>
+<li>Field distortion and volume change</li>
+<li>Deformation gradient tensor, principal deformations and directions</li>
+<li>Vorticity, helicity, Q-criterion, Lambda2 method</li>
+<li>Material point method (MPM)</li>
+<li>Vector field visualization</li>
+</ul></div>
+<div class="grp"><h4>Sampling, interpolation &amp; numerical tools</h4><ul>
+<li>Trilinear and tricubic interpolation, cubic and smooth volume sampling</li>
+<li>Matrix interpolation, SLERP, smooth spherical interpolation solver</li>
+<li>Attribute interpolation and fill, closest point</li>
+<li>Root finding: exact points on SDF and heightfield surfaces, geometric integration</li>
+</ul></div>
+<div class="grp dev"><h4>In development</h4><p>Not in the current video count. Customers receive these as they are released.</p><ul>
+<li>Linear solvers</li>
+<li>Geodesic, biharmonic and diffusion distance</li>
+<li>Minimal surfaces</li>
+<li>Inverse ocean spectrum</li>
+<li>Anisotropy-aware sheet refinement and gap filling in thin FLIP fluids</li>
+</ul></div>
+<p class="thanks">Special thanks to Omar Zarifi, Tiago Novello, Cameron White and Jeff Lait.</p>
+</div>
+
+<div class="cur-vol">
+<p class="eyebrow warm">Volume 1 · Houdini 21</p>
+<h3>The Manifold of Morphology</h3>
+<p class="meta">163 videos · 15+ hours · 4K · Complete</p>
+<div class="grp"><h4>Point clouds &amp; distribution</h4><ul>
+<li>Smooth point cloud filtering, grid-based lookup with <code>pgfind</code></li>
+<li>Camera-based occlusion with variable <code>pscale</code></li>
+<li>Point relaxation, uniform distribution over polygonal surfaces, self proximity, tighter packing</li>
+<li>Clustering, geometric advection</li>
+</ul></div>
+<div class="grp"><h4>Kernels &amp; filtering</h4><ul>
+<li>Kernel code generalization, generic VEX kernels</li>
+<li>Convolution kernels, blurring and sharpening attributes</li>
+<li>Cubic Hermite interpolation (<code>smoothstep</code>), shaping functions</li>
+</ul></div>
+<div class="grp"><h4>Gradients, isolines &amp; tracing</h4><ul>
+<li>Attribute gradient, gradient descent</li>
+<li>Contour lines (isolines) on arbitrary geometry and heightfields</li>
+<li>Streamlines, flowlines, geometry traversal</li>
+<li>Forward and backward tracing, tracing curves</li>
+<li>Flow, vector and direction fields, and visualizing them</li>
+</ul></div>
+<div class="grp"><h4>Edges, topology &amp; fusing</h4><ul>
+<li>K-depth neighbours using edges and primitives, half-edges</li>
+<li>Splitting edges, optimizing edge operations</li>
+<li>Custom fusing in VEX: attribute interpolation, attribute and group preservation</li>
+</ul></div>
+<div class="grp"><h4>Subdivision &amp; limit surfaces</h4><ul>
+<li>Catmull-Clark and bilinear subdivision</li>
+<li>Improved OpenSubdiv Catmull-Clark algorithm</li>
+<li>Adaptive subdivision, boundary rules, quadtrees</li>
+<li>Limit surface evaluation and sampling, isoline display</li>
+</ul></div>
+<div class="grp"><h4>Caustics</h4><ul>
+<li>Sea caustics, pool caustics</li>
+</ul></div>
+<div class="grp"><h4>Performance &amp; tool design</h4><ul>
+<li>Multithreaded geometry creation, operator decoupling</li>
+<li>Unique pair matching, hashing, unrolling for loops</li>
+<li>Performance profiling, aggressive optimizations</li>
+<li>Generic HDA design</li>
+</ul></div>
+<p class="thanks">Special thanks to Jeff Lait and Mark Elendt.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap section" id="pricing">
+<div class="section-head">
+<p class="eyebrow warm">Pricing</p>
+<h2>Choose a volume, both, or a studio license</h2>
+<p>Each volume stands on its own. Returning customers who already own either volume get the other for $695.</p>
+</div>
+<div class="pricing-grid">
+<article class="price-card">
+<div class="price-head"><p class="eyebrow">Individual</p></div>
+<h3>Single volume</h3>
+<p class="desc">Start with Volume 2 (<em>The Eigenveil of Entropy</em>) or Volume 1 (<em>The Manifold of Morphology</em>).</p>
+<div class="amount"><strong>$795</strong></div>
+<span class="amount-note">Existing customers: $695 for the other volume</span>
+<ul class="price-list">
+<li>Either Volume 1 (163 videos) or Volume 2 (151+ videos)</li>
+<li>4K video, scene files and course material</li>
+<li>In-development Volume 2 chapters included if you choose Vol. 2</li>
+<li>Individual license for one person</li>
+</ul>
+<a class="btn full" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20single%20volume%20purchase%20enquiry">Get a single volume</a>
+</article>
+
+<article class="price-card featured">
+<div class="price-head"><p class="eyebrow warm">Complete bundle</p><span class="save-note">Save $200</span></div>
+<h3>Both volumes</h3>
+<p class="desc">Volume 2’s matrix, curvature and field methods plus Volume 1’s topology, subdivision and VEX architecture.</p>
+<div class="amount"><strong>$1,390</strong><s>$1,590</s></div>
+<span class="amount-note">$695 per volume, same as returning-customer price</span>
+<ul class="price-list">
+<li>Volume 1: The Manifold of Morphology (complete)</li>
+<li>Volume 2: The Eigenveil of Entropy (11+ hrs now)</li>
+<li>4K video, scene files and course material for both</li>
+<li>All Volume 2 chapters in development, as released</li>
+</ul>
+<a class="btn primary full" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20complete%20bundle%20purchase%20enquiry">Get the complete bundle</a>
+</article>
+
+<article class="price-card">
+<div class="price-head"><p class="eyebrow">Teams</p></div>
+<h3>Studio &amp; team</h3>
+<p class="desc">For VFX, animation and game studios licensing Pragmatic VEX for a team or department.</p>
+<div class="amount"><strong>Studio</strong></div>
+<span class="amount-note">Quoted by seat count and volumes needed</span>
+<ul class="price-list">
+<li>Multi-seat access for Volume 1, Volume 2, or both</li>
+<li>4K video, scene files and course material</li>
+<li>All Volume 2 chapters in development, as released</li>
+<li>Direct invoicing and studio procurement support</li>
+</ul>
+<a class="btn full" href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Request studio licensing</a>
+</article>
+</div>
+</section>
+
+<section class="wrap section" id="faq">
+<div class="section-head">
+<p class="eyebrow">FAQ</p>
+<h2>Questions</h2>
+</div>
+<div class="faq">
+<details open=""><summary>Can I start with Volume 2?</summary><p>Yes. The two volumes are standalone. Each covers what it needs from the ground up within its own subject, so pick the one whose topics you need first.</p></details>
+<details><summary>What do I need to know already?</summary><p>Basic Houdini and VEX. The courses do not teach syntax or the interface. Where a lesson relies on something introductory, it points to the Houdini documentation.</p></details>
+<details><summary>How much mathematics do I need?</summary><p>None beyond what a working Houdini artist already uses. Each idea is shown geometrically first, then built in VEX.</p></details>
+<details><summary>What is in Volume 2 right now?</summary><p>151 videos and more than 11 hours. The linear solver, inverse ocean spectrum and thin FLIP sheet chapters are in development and are listed separately in the curriculum. Customers receive them as they are released.</p></details>
+<details><summary>Is Volume 1 current?</summary><p>Yes. It has been updated for Houdini 21.</p></details>
+<details><summary>Can a studio buy this for a team?</summary><p>Yes, with a studio or team licence. An individual purchase covers one person. <a href="mailto:animatrix2k7@gmail.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing" style="color:var(--warm);text-decoration:underline">Get in touch</a> for studio and team licensing.</p></details>
+<details><summary>Are scene files included?</summary><p>Yes, for every released lesson, in both volumes and the bundle.</p></details>
+</div>
+</section>
+
+<section class="tools">
+<p>Made with</p>
+<img alt="Software and technology used with Pragmatic VEX" loading="lazy" src="https://pragmatic-vfx.com/logos.png"/>
+</section>
+</main>
+
+<footer class="foot">
+<span>© 2026 Pragmatic VFX</span>
+<a href="#top">Back to top</a>
+</footer>
+
+<script src="media.js"></script>
+<script>
+(() => {
+  const buttons = document.querySelectorAll('.segmented button[data-filter]');
+  const cells = Array.from(document.querySelectorAll('#tech-grid .tech-cell'));
+  if (!buttons.length || !cells.length) return;
+  const applyFilter = (mode) => {
+    const visible = [];
+    cells.forEach((cell) => {
+      const show = mode === 'all' || cell.dataset.vol === mode;
+      cell.hidden = !show;
+      cell.classList.remove('is-lead');
+      if (show) visible.push(cell);
+    });
+    if (visible.length % 2 === 1) visible[0].classList.add('is-lead');
+  };
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilter(mode);
+    });
+  });
+})();
+</script>
+</body>
+</html>
