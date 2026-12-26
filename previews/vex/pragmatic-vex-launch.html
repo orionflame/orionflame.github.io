@@ -964,20 +964,20 @@ code{
 <div class="section-head">
 <p class="eyebrow warm">Approach</p>
 <h2>From SIGGRAPH papers to working VEX</h2>
-<p>Nothing here is taught for its own sake. Each topic starts from a production problem, finds the mathematics that solves it, and ends as working VEX. Along the way the decompositions, tensors and differential operators become what dot and cross products already are to you: tools you think with.</p>
+<p>Each topic starts from a production problem, works through the math that solves it, and ends as working VEX. Decompositions, tensors and differential operators become practical tools you use the same way you already use dot and cross products.</p>
 </div>
 <div class="principles">
 <article>
 <h3>Problem first</h3>
-<p>Nobody needs a shape operator. You need the curvature of a heightfield, and the shape operator is how you get it. Hashing appears because points have to be matched back to their originals after subdivision, not because hashing is a topic. Everything is introduced in that order.</p>
+<p>Concepts are introduced only when a production problem calls for them. You learn the shape operator when you need curvature on a heightfield, and hashing when points have to be matched back to their originals after subdivision.</p>
 </article>
 <article>
 <h3>Everything works on a box</h3>
-<p>The examples are production geometry: a head mesh that gets adaptive cracks, not a grid or a Möbius strip. A character mesh shows the problems a box never will, and brute force does not get you past them. You also end up with something worth looking at.</p>
+<p>Examples use real production geometry, like a character head mesh with adaptive cracks, rather than toy grids or boxes. Complex meshes expose edge cases and performance limits that simple primitives hide.</p>
 </article>
 <article>
 <h3>When the stock tool is not enough</h3>
-<p>Too slow, not accurate enough, or missing the one thing the shot needs. You build the replacement and see where it wins, like an adaptive subdivision that cooks in seconds at levels where the stock node is no longer usable.</p>
+<p>When a stock node is too slow, lacks precision, or misses what the shot needs, you build the replacement in VEX and benchmark it, such as adaptive subdivision that cooks in seconds at levels where the stock node stalls.</p>
 </article>
 <article>
 <h3>Know what Houdini is really doing</h3>
@@ -1158,12 +1158,12 @@ code{
 
 <div class="row">
 <div class="media-slot"><button aria-label="Play Moving Points to the Limit Surface" class="video-cover" data-title="Moving Points to the Limit Surface" data-video="_kw54o19Y2Q" type="button"><img alt="Moving Points to the Limit Surface lesson frame" decoding="async" height="1080" loading="lazy" src="assets/_kw54o19Y2Q-1920.png" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>Each lesson builds on the last</h3><p>Topics run in sequence and get harder as they go. The subdivision and patch lessons lead here: points placed on the limit surface itself.</p></div>
+<div><h3>Moving points to the limit surface</h3><p>Topics run in sequence and build in complexity. The subdivision and patch lessons lead directly to placing points on the limit surface itself.</p></div>
 </div>
 
 <div class="row">
 <div class="media-slot"><button aria-label="Play Isolines on the Limit Surface" class="video-cover" data-title="Isolines on the Limit Surface" data-video="8T4wDpx_4bc" type="button"><img alt="Isolines on the Limit Surface lesson frame" decoding="async" height="1080" loading="lazy" src="assets/8T4wDpx_4bc.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>And ends in a tool</h3><p>Isolines drawn directly on the limit surface, using the evaluation built in the lessons before it. Production tips are worked into the implementation as it goes.</p></div>
+<div><h3>Isolines on the limit surface</h3><p>Draw isolines directly on the limit surface using the evaluation built in the previous lessons, with production optimizations worked into the implementation.</p></div>
 </div>
 </div>
 
@@ -1183,7 +1183,7 @@ code{
 <div class="media-slot"><button aria-label="Play FX Showreel" class="video-cover" data-title="FX Showreel" data-video="WRpX8zNwbUI" type="button"><img alt="FX showreel frame" decoding="async" height="800" loading="lazy" src="assets/WRpX8zNwbUI-1920.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <div>
 <p class="eyebrow warm">Senior FX Technical Director · ILM | MPC | EA BioWare</p>
-<h3>Feature film FX, taught at the level it is done</h3>
+<h3>Methods proven on feature film productions</h3>
 <p>The methods taught in Pragmatic VEX were developed and used on feature film productions. The courses are for Houdini users who want that level of control over geometry, fields, deformation, simulations, custom solvers and their own tools.</p>
 <p class="credits"><em>The Lord of the Rings: The Rings of Power</em>, <em>Marvel’s Eternals</em>, <em>Star Wars: The Rise of Skywalker</em>, <em>X-Men: Dark Phoenix</em>, <em>X-Men: Apocalypse</em>, <em>Aquaman</em>, <em>Alien: Covenant</em>, <em>Pirates of the Caribbean: Dead Men Tell No Tales</em>, <em>Justice League</em> and more.</p>
 </div>
