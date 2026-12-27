@@ -173,7 +173,7 @@ code{
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{
   padding:12px 20px;
-  border:1px solid var(--line-strong);
+  border:1px solid rgba(255,255,255,.22);
   border-radius:6px;
   display:inline-flex;
   align-items:center;
@@ -182,12 +182,32 @@ code{
   font-weight:650;
   font-size:13.5px;
   letter-spacing:-.01em;
-  background:var(--surface);
+  background:#171c26;
   color:var(--txt);
   box-shadow:var(--sheen);
-  transition:border-color .15s,background .15s,filter .15s;
+  transition:border-color .15s,background .15s,filter .15s,color .15s;
 }
-.btn:hover{border-color:rgba(255,255,255,.28);background:var(--surface-2)}
+.btn:hover{border-color:rgba(255,255,255,.38);background:#202736}
+.btn.warm{
+  background:rgba(245,176,98,.16);
+  border-color:rgba(245,176,98,.58);
+  color:#ffd5a3;
+}
+.btn.warm:hover{
+  background:rgba(245,176,98,.28);
+  border-color:var(--warm);
+  color:#fff;
+}
+.btn.studio{
+  background:rgba(137,200,255,.16);
+  border-color:rgba(137,200,255,.58);
+  color:#c2e2ff;
+}
+.btn.studio:hover{
+  background:rgba(137,200,255,.28);
+  border-color:var(--blue);
+  color:#fff;
+}
 .btn.primary{
   background:var(--warm);
   border-color:var(--warm);
@@ -936,11 +956,11 @@ code{
 <div class="utility-strip">
 <div class="utility-item">
 <div><b>Already own either volume?</b><p>Get the other volume for $695, your returning-customer price.</p></div>
-<a class="btn" href="#pricing">Returning price · $695</a>
+<a class="btn warm" href="#pricing">Returning price · $695</a>
 </div>
 <div class="utility-item">
 <div><b>Buying for a studio or team?</b><p>Individual purchases cover one person. Studios and teams are licensed separately.</p></div>
-<a class="btn" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Studio &amp; team licensing</a>
+<a class="btn studio" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Studio &amp; team licensing</a>
 </div>
 </div>
 </section>
@@ -1359,7 +1379,7 @@ code{
 <li>In-development Volume 2 chapters included if you choose Vol. 2</li>
 <li>Individual license for one person</li>
 </ul>
-<a class="btn full" href="mailto:sales@pragmatic-vfx.com?subject=Pragmatic%20VEX%20single%20volume%20purchase%20enquiry">Get a single volume</a>
+<a class="btn warm full" href="mailto:sales@pragmatic-vfx.com?subject=Pragmatic%20VEX%20single%20volume%20purchase%20enquiry">Get a single volume</a>
 </article>
 
 <article class="price-card featured">
@@ -1389,7 +1409,7 @@ code{
 <li>All Volume 2 chapters in development, as released</li>
 <li>Direct invoicing and studio procurement support</li>
 </ul>
-<a class="btn full" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Request studio licensing</a>
+<a class="btn studio full" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Request studio licensing</a>
 </article>
 </div>
 </section>
