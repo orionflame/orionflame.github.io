@@ -872,7 +872,7 @@ code{
 <section class="hero wrap" id="top">
 <p class="eyebrow">Learn the method behind the result</p>
 <h1>PRAGMATIC <em>VEX</em></h1>
-<p class="lead">Learn to solve challenging geometry, simulation and FX problems, understand the limitations of existing tools, and develop custom solutions when you need more control, better performance, or different results.</p>
+<p class="lead">Solve production geometry, simulation and FX problems in Houdini by understanding where stock tools fall short and writing custom VEX solutions for better control, speed and results.</p>
 <div class="actions">
 <a class="btn primary" href="#pricing">Get both volumes ($1,390)</a>
 <a class="btn" href="#volumes">Explore both volumes ↓</a>
@@ -940,7 +940,7 @@ code{
 <i>$695</i>
 </div>
 </div>
-<p class="vol-say">Implement adaptive Catmull-Clark subdivision in VEX, sample OpenSubdiv limit surfaces, and compute gradients, contour lines and evenly spaced trace lines on meshes and heightfields. Build surface point relaxation, custom fusing and multithreaded geometry creation, with performance profiling and extreme optimization.</p>
+<p class="vol-say">Implement adaptive Catmull-Clark subdivision in VEX, sample OpenSubdiv limit surfaces, and compute gradients, contour lines and evenly spaced trace lines on meshes and heightfields. Relax and pack points on surfaces, write custom fusing and multithreaded geometry creation, and apply profiling and extreme optimization.</p>
 <dl class="vol-specs">
 <div class="vol-spec-row"><dt>Surfaces</dt><dd>Catmull-Clark in VEX, adaptive subdivision, OpenSubdiv limit surfaces &amp; boundary rules</dd></div>
 <div class="vol-spec-row"><dt>Fields &amp; topology</dt><dd>Gradient descent, contour lines &amp; evenly spaced trace lines, half-edges, point relaxation &amp; packing</dd></div>
@@ -959,8 +959,8 @@ code{
 <a class="btn warm" href="#pricing">Returning price · $695</a>
 </div>
 <div class="utility-item">
-<div><b>Buying for a studio or team?</b><p>Individual purchases cover one person. Studios and teams are licensed separately.</p></div>
-<a class="btn studio" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Studio &amp; team licensing</a>
+<div><b>Buying for a company, studio, or team?</b><p>Individual licenses are for personal use by one person. Companies, studios, and teams require a commercial license.</p></div>
+<a class="btn studio" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20company%20and%20studio%20licensing">Company &amp; studio licensing</a>
 </div>
 </div>
 </section>
@@ -984,24 +984,24 @@ code{
 <div class="section-head">
 <p class="eyebrow warm">Approach</p>
 <h2>From SIGGRAPH papers to working VEX</h2>
-<p>Each topic starts from a production problem, works through the math that solves it, and ends as working VEX. Decompositions, tensors and differential operators become practical tools you use the same way you already use dot and cross products.</p>
+<p>Each topic starts with a production problem, covers the math behind the solution, and implements it directly in VEX. Matrix decompositions, tensors and differential operators become practical tools you can reach for naturally in day-to-day Houdini work.</p>
 </div>
 <div class="principles">
 <article>
 <h3>Problem first</h3>
-<p>Concepts are introduced only when a production problem calls for them. You learn the shape operator when you need curvature on a heightfield, and hashing when points have to be matched back to their originals after subdivision.</p>
+<p>Concepts are introduced when a production problem actually requires them. You use the shape operator to compute curvature on a heightfield, and exact point matching across subdivision so you can fuse points directly without a distance tolerance that breaks on complex overlapping geometry.</p>
 </article>
 <article>
 <h3>Everything works on a box</h3>
-<p>Examples use real production geometry, like a character head mesh with adaptive cracks, rather than toy grids or boxes. Complex meshes expose edge cases and performance limits that simple primitives hide.</p>
+<p>Lessons use production-scale geometry, such as a character head mesh with adaptive cracks, instead of simple boxes or grids. Real meshes expose edge cases and performance bottlenecks that simple test primitives hide.</p>
 </article>
 <article>
 <h3>When the stock tool is not enough</h3>
-<p>When a stock node is too slow, lacks precision, or misses what the shot needs, you build the replacement in VEX and benchmark it, such as adaptive subdivision that cooks in seconds at levels where the stock node stalls.</p>
+<p>Stock nodes can be too slow, lack the control a shot needs, or break down at high detail. You implement custom VEX replacements where it matters, such as adaptive subdivision that cooks in seconds at levels where the stock node becomes unusable.</p>
 </article>
 <article>
 <h3>Know what Houdini is really doing</h3>
-<p><code>nearpoints()</code> is not the faster lookup many people take it for; it calls <code>pcfind()</code> underneath. <code>pgfind()</code> is explained from how it works inside. Lessons test assumptions, profile the code, and show the practices that hold up in production.</p>
+<p>Lessons look at what Houdini's VEX functions actually do under the hood, such as <code>nearpoints()</code> calling <code>pcfind()</code> internally and how <code>pgfind()</code> works. Code is profiled and tested on real workloads rather than relying on assumptions.</p>
 </article>
 </div>
 </section>
@@ -1120,8 +1120,8 @@ code{
 <span class="tech-vol"><span class="dot warm"></span>Volume 1 · Performance</span>
 </div>
 <h3>Multithreaded geometry generation in VEX</h3>
-<p>Structure geometry-generation operations for parallel execution in VEX. Decouple operations into separate stages, use hashing for point matching and profile the implementation to identify performance bottlenecks.</p>
-<div class="tech-terms">Multithreading · Operator decoupling · Hashing · Profiling</div>
+<p>Structure geometry creation for parallel execution in VEX, decouple operations into separate stages, and profile the code to find and remove bottlenecks.</p>
+<div class="tech-terms">Multithreading · Operator decoupling · Profiling · Optimization</div>
 </article>
 
 <article class="tech-cell" data-vol="v1">
@@ -1363,7 +1363,7 @@ code{
 <section class="wrap section" id="pricing">
 <div class="section-head">
 <p class="eyebrow warm">Pricing</p>
-<h2>Choose a volume, both, or a studio license</h2>
+<h2>Choose a volume, both, or a company license</h2>
 <p>Each volume stands on its own. Returning customers who already own either volume get the other for $695.</p>
 </div>
 <div class="pricing-grid">
@@ -1398,18 +1398,18 @@ code{
 </article>
 
 <article class="price-card">
-<div class="price-head"><p class="eyebrow">Teams</p></div>
-<h3>Studio &amp; team</h3>
-<p class="desc">For VFX, animation and game studios licensing Pragmatic VEX for a team or department.</p>
-<div class="amount"><strong>Studio</strong></div>
+<div class="price-head"><p class="eyebrow">Organizations</p></div>
+<h3>Company &amp; studio</h3>
+<p class="desc">For companies, VFX and animation studios, game developers, and teams licensing Pragmatic VEX.</p>
+<div class="amount"><strong>Company</strong></div>
 <span class="amount-note">Quoted by seat count and volumes needed</span>
 <ul class="price-list">
 <li>Multi-seat access for Volume 1, Volume 2, or both</li>
 <li>4K video, scene files and course material</li>
 <li>All Volume 2 chapters in development, as released</li>
-<li>Direct invoicing and studio procurement support</li>
+<li>Direct invoicing and company procurement support</li>
 </ul>
-<a class="btn studio full" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing">Request studio licensing</a>
+<a class="btn studio full" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20company%20and%20studio%20licensing">Request company licensing</a>
 </article>
 </div>
 </section>
@@ -1425,7 +1425,7 @@ code{
 <details><summary>How much mathematics do I need?</summary><p>None beyond what a working Houdini artist already uses. Each idea is shown geometrically first, then built in VEX.</p></details>
 <details><summary>What is in Volume 2 right now?</summary><p>151 videos and more than 11 hours. The linear solver, inverse ocean spectrum and thin FLIP sheet chapters are in development and are listed separately in the topic list above. Customers receive them as they are released.</p></details>
 <details><summary>Is Volume 1 current?</summary><p>Yes. It has been updated for Houdini 21.</p></details>
-<details><summary>Can a studio buy this for a team?</summary><p>Yes, with a studio or team license. An individual purchase covers one person. <a href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20studio%20and%20team%20licensing" style="color:var(--warm);text-decoration:underline">Get in touch</a> for studio and team licensing.</p></details>
+<details><summary>Can a company or studio buy this for a team?</summary><p>Yes, with a company or studio license. Individual purchases are for personal use by one person. <a href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20company%20and%20studio%20licensing" style="color:var(--warm);text-decoration:underline">Get in touch</a> for company and studio licensing.</p></details>
 <details><summary>Are scene files included?</summary><p>Yes, for every released lesson, in both volumes and the bundle.</p></details>
 </div>
 </section>
