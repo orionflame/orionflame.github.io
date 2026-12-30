@@ -1199,9 +1199,9 @@ code{
 <div><h3>Preserving shape after adaptive subdivision</h3><p>Adaptive subdivision can leave refined areas looking flatter than the surrounding mesh. Use each point’s patch ID and local UV coordinates to move it onto the original Catmull-Clark limit surface.</p></div>
 </div>
 
-<div class="row">
+<div class="row" id="limit-surface-isolines" style="scroll-margin-top:72px">
 <div class="media-slot"><button aria-label="Play Isolines on the Limit Surface" class="video-cover" data-title="Isolines on the Limit Surface" data-video="8T4wDpx_4bc" type="button"><img alt="Isolines on the Limit Surface lesson frame" src="assets/launch/8T4wDpx_4bc.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>Isolines on the limit surface</h3><p>Draw isolines directly on the limit surface using the evaluation built in the previous lessons, with production optimizations worked into the implementation.</p></div>
+<div><h3>Isolines on the limit surface</h3><p>Draw the edges of the control mesh as curves on the limit surface. This lets you inspect the edge flow without displaying the full subdivided wireframe.</p></div>
 </div>
 </div>
 
