@@ -989,19 +989,19 @@ code{
 <div class="principles">
 <article>
 <h3>Problem first</h3>
-<p>Concepts are introduced when a production problem actually requires them. You use the shape operator to compute curvature on a heightfield, and exact point matching across subdivision so you can fuse points directly without a distance tolerance that breaks on complex overlapping geometry.</p>
+<p>Mathematical concepts are introduced through the problems they help solve, from recovering transformations between point clouds to measuring curvature and analyzing deformation in fluids.</p>
 </article>
 <article>
 <h3>Everything works on a box</h3>
-<p>Lessons use production-scale geometry, such as applying adaptive subdivision to a character head mesh, instead of simple boxes or grids. Real meshes expose edge cases and performance bottlenecks that simple test primitives hide.</p>
+<p>Techniques are tested on complex, production-scale geometry, where numerical issues and performance bottlenecks that may go unnoticed on simple primitives become apparent.</p>
 </article>
 <article>
 <h3>Custom tools when a shot needs them</h3>
-<p>Sometimes Houdini's built-in nodes don't give you the control you need. That's when writing your own solution in VEX comes in handy. In the course, I show how to build an adaptive subdivision tool that refines only the areas you want while keeping the mesh connected, without having to fuse points by distance.</p>
+<p>Houdini's built-in nodes cover many common tasks, but some problems benefit from more specialized solutions. The course explores how custom VEX tools can provide greater control, better performance and functionality beyond the stock nodes.</p>
 </article>
 <article>
 <h3>Know what Houdini is really doing</h3>
-<p>We also look at how some of Houdini's VEX functions work internally, including how <code>nearpoints()</code> uses <code>pcfind()</code> and how <code>pgfind()</code> works. I profile and test the code on real geometry so we can see where the performance differences actually come from.</p>
+<p>Lessons explore how VEX functions work internally, including how <code>nearpoints()</code> uses <code>pcfind()</code> and how <code>pgfind()</code> performs grid-based lookups. Different approaches are profiled on real workloads to understand their performance.</p>
 </article>
 </div>
 </section>
