@@ -15,6 +15,8 @@
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Arial scaled to Inter's metrics, so text keeps its size and line breaks when Inter finishes loading. */
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.12%;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2')}
 
 :root{
@@ -40,7 +42,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--txt);
-  font-family:Inter,'Segoe UI',Arial,sans-serif;
+  font-family:Inter,'Inter Fallback',Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
@@ -854,7 +856,7 @@ code{
 <header class="site-nav">
 <div class="nav-inner">
 <a aria-label="Pragmatic VFX" class="brand" href="#top">
-<img alt="" class="brand-logo" height="40" src="assets/pragmatic-splash-logo.png" width="72"/>
+<img alt="" class="brand-logo" src="assets/launch/pragmatic-splash-logo.webp" width="72" height="40" fetchpriority="high"/>
 <span>PRAGMATIC<span class="brand-light">VFX</span></span>
 </a>
 <nav class="nav-right">
@@ -883,13 +885,13 @@ code{
 <div aria-label="Course trailers" class="two">
 <div class="media-slot">
 <button aria-label="Play Volume 2 trailer" class="video-cover" data-title="Volume 2 · The Eigenveil of Entropy" data-video="NO5lN3K_7YM" type="button">
-<img alt="Volume 2 trailer" decoding="async" height="720" src="https://i.ytimg.com/vi/NO5lN3K_7YM/maxresdefault.jpg" width="1280"/>
+<img alt="Volume 2 trailer" src="assets/launch/trailer-vol2.webp" width="1280" height="720" fetchpriority="high"/>
 <span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span>
 </button>
 </div>
 <div class="media-slot">
 <button aria-label="Play Volume 1 trailer" class="video-cover" data-title="Volume 1 · The Manifold of Morphology" data-video="yE4VZfeSb20" type="button">
-<img alt="Volume 1 trailer" decoding="async" height="720" src="https://i.ytimg.com/vi/yE4VZfeSb20/maxresdefault.jpg" width="1280"/>
+<img alt="Volume 1 trailer" src="assets/launch/trailer-vol1.webp" width="1160" height="653" fetchpriority="high"/>
 <span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span>
 </button>
 </div>
@@ -970,12 +972,12 @@ code{
 <div class="logos-col">
 <h3>Companies that have purchased Pragmatic VEX</h3>
 <small aria-hidden="true">&nbsp;</small>
-<div class="logo-img"><img alt="Companies that have purchased Pragmatic VEX" loading="lazy" src="https://pragmatic-vfx.com/companies7.png"/></div>
+<div class="logo-img"><img alt="Companies that have purchased Pragmatic VEX" src="assets/launch/companies.webp" width="1200" height="150"/></div>
 </div>
 <div class="logos-col">
 <h3>Where individual customers work</h3>
 <small>Not a studio purchase or endorsement.</small>
-<div class="logo-img"><img alt="Workplaces of individual Pragmatic VEX customers" loading="lazy" src="https://pragmatic-vfx.com/artists7.png"/></div>
+<div class="logo-img"><img alt="Workplaces of individual Pragmatic VEX customers" src="assets/launch/artists.webp" width="1200" height="450"/></div>
 </div>
 </div>
 </section>
@@ -1152,37 +1154,37 @@ code{
 </div>
 <div class="rows">
 <div class="row">
-<div class="media-slot"><button aria-label="Play Gradient Descent · 3D" class="video-cover" data-title="Gradient Descent · 3D" data-video="X1_FrgXfATQ" type="button"><img alt="Gradient Descent 3D lesson frame" decoding="async" height="1080" loading="lazy" src="assets/X1_FrgXfATQ.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>Trace anything over a surface</h3><p>Follow a gradient across a mesh and you have the basis for water drops running down geometry, directions flowing over a character, or lightning crawling over a body, as built for Storm descending from the sky in <em>X-Men: Apocalypse</em>.</p><figure class="still"><img alt="Storm with lightning on her arms in X-Men: Apocalypse" loading="lazy" src="assets/storm-apocalypse.jpg"/><figcaption>Storm, <em>X-Men: Apocalypse</em></figcaption></figure></div>
+<div class="media-slot"><button aria-label="Play Gradient Descent · 3D" class="video-cover" data-title="Gradient Descent · 3D" data-video="X1_FrgXfATQ" type="button"><img alt="Gradient Descent 3D lesson frame" src="assets/launch/X1_FrgXfATQ.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>Trace anything over a surface</h3><p>Follow a gradient across a mesh and you have the basis for water drops running down geometry, directions flowing over a character, or lightning crawling over a body, as built for Storm descending from the sky in <em>X-Men: Apocalypse</em>.</p><figure class="still"><img alt="Storm with lightning on her arms in X-Men: Apocalypse" src="assets/launch/storm-apocalypse.webp" width="900" height="411"/><figcaption>Storm, <em>X-Men: Apocalypse</em></figcaption></figure></div>
 </div>
 
 <div class="row">
-<div class="media-slot"><button aria-label="Play Gradient Descent · Planar" class="video-cover" data-title="Gradient Descent · Planar" data-video="cwlrnmgyf-4" type="button"><img alt="Gradient Descent Planar lesson frame" decoding="async" height="1080" loading="lazy" src="assets/cwlrnmgyf-4.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>From a scalar to a direction</h3><p>Start with a value on the geometry, such as geodesic distance, and ask how to turn it into a direction. That gradient is computed on the geometry itself. Contour lines come from the same result, because they run at right angles to it.</p><figure class="still"><img alt="Jean Grey with glowing cracks across her face in X-Men: Dark Phoenix" loading="lazy" src="assets/jean-grey-dark-phoenix.jpg"/><figcaption>Jean Grey, <em>X-Men: Dark Phoenix</em></figcaption></figure></div>
+<div class="media-slot"><button aria-label="Play Gradient Descent · Planar" class="video-cover" data-title="Gradient Descent · Planar" data-video="cwlrnmgyf-4" type="button"><img alt="Gradient Descent Planar lesson frame" src="assets/launch/cwlrnmgyf-4.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div><h3>From a scalar to a direction</h3><p>Start with a value on the geometry, such as geodesic distance, and ask how to turn it into a direction. That gradient is computed on the geometry itself. Contour lines come from the same result, because they run at right angles to it.</p><figure class="still"><img alt="Jean Grey with glowing cracks across her face in X-Men: Dark Phoenix" src="assets/launch/jean-grey-dark-phoenix.webp" width="900" height="377"/><figcaption>Jean Grey, <em>X-Men: Dark Phoenix</em></figcaption></figure></div>
 </div>
 
 <div class="row">
-<div class="media-slot"><button aria-label="Play Gradient Descent · Heightfields" class="video-cover" data-title="Gradient Descent · Heightfields" data-video="TFaPW_jZtWc" type="button"><img alt="Gradient Descent Heightfields lesson frame" decoding="async" height="1080" loading="lazy" src="assets/TFaPW_jZtWc.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play Gradient Descent · Heightfields" class="video-cover" data-title="Gradient Descent · Heightfields" data-video="TFaPW_jZtWc" type="button"><img alt="Gradient Descent Heightfields lesson frame" src="assets/launch/TFaPW_jZtWc.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <div><h3>Heightfields, without converting them</h3><p>Converting a heightfield to polygons is slow, heavy on memory and tied to the resolution. Here the same tracing samples the heightfield volume directly.</p></div>
 </div>
 
 <div class="row">
-<div class="media-slot"><button aria-label="Play Catmull-Clark Subdivision" class="video-cover" data-title="Catmull-Clark Subdivision" data-video="CsR09ohdO0A" type="button"><img alt="Catmull-Clark Subdivision lesson frame" decoding="async" height="1080" loading="lazy" src="assets/CsR09ohdO0A-1920.png" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play Catmull-Clark Subdivision" class="video-cover" data-title="Catmull-Clark Subdivision" data-video="CsR09ohdO0A" type="button"><img alt="Catmull-Clark Subdivision lesson frame" src="assets/launch/CsR09ohdO0A.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <div><h3>Built from scratch in VEX</h3><p>Face points, edge points, vertex points and the new topology, written out in VEX. Once the subdivision logic is in your own code, you can add adaptivity and custom boundary handling where the stock node offers none.</p></div>
 </div>
 
 <div class="row">
-<div class="media-slot"><button aria-label="Play OpenSubdiv Patches in VEX" class="video-cover" data-title="OpenSubdiv Patches in VEX" data-video="28ZWIumhwZA" type="button"><img alt="OpenSubdiv Patches in VEX lesson frame" decoding="async" height="1080" loading="lazy" src="assets/28ZWIumhwZA.png" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play OpenSubdiv Patches in VEX" class="video-cover" data-title="OpenSubdiv Patches in VEX" data-video="28ZWIumhwZA" type="button"><img alt="OpenSubdiv Patches in VEX lesson frame" src="assets/launch/28ZWIumhwZA.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <div><h3>The documentation is a starting point</h3><p>Where a VEX function already does the job, the lesson shows what it returns and what it does underneath. Here that is <code>osd_patches()</code> and the patches behind each face of a subdivision hull.</p></div>
 </div>
 
 <div class="row">
-<div class="media-slot"><button aria-label="Play Moving Points to the Limit Surface" class="video-cover" data-title="Moving Points to the Limit Surface" data-video="_kw54o19Y2Q" type="button"><img alt="Moving Points to the Limit Surface lesson frame" decoding="async" height="1080" loading="lazy" src="assets/_kw54o19Y2Q-1920.png" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play Moving Points to the Limit Surface" class="video-cover" data-title="Moving Points to the Limit Surface" data-video="_kw54o19Y2Q" type="button"><img alt="Moving Points to the Limit Surface lesson frame" src="assets/launch/_kw54o19Y2Q.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <div><h3>Moving points to the limit surface</h3><p>Topics run in sequence and build in complexity. The subdivision and patch lessons lead directly to placing points on the limit surface itself.</p></div>
 </div>
 
 <div class="row">
-<div class="media-slot"><button aria-label="Play Isolines on the Limit Surface" class="video-cover" data-title="Isolines on the Limit Surface" data-video="8T4wDpx_4bc" type="button"><img alt="Isolines on the Limit Surface lesson frame" decoding="async" height="1080" loading="lazy" src="assets/8T4wDpx_4bc.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play Isolines on the Limit Surface" class="video-cover" data-title="Isolines on the Limit Surface" data-video="8T4wDpx_4bc" type="button"><img alt="Isolines on the Limit Surface lesson frame" src="assets/launch/8T4wDpx_4bc.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <div><h3>Isolines on the limit surface</h3><p>Draw isolines directly on the limit surface using the evaluation built in the previous lessons, with production optimizations worked into the implementation.</p></div>
 </div>
 </div>
@@ -1200,7 +1202,7 @@ code{
 <h2>Yunus “animatrix” Balcioglu</h2>
 </div>
 <div class="row" style="border-top:1px solid var(--line)">
-<div class="media-slot"><button aria-label="Play FX Showreel" class="video-cover" data-title="FX Showreel" data-video="WRpX8zNwbUI" type="button"><img alt="FX showreel frame" decoding="async" height="800" loading="lazy" src="assets/WRpX8zNwbUI-1920.jpg" width="1920"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play FX Showreel" class="video-cover" data-title="FX Showreel" data-video="WRpX8zNwbUI" type="button"><img alt="FX showreel frame" src="assets/launch/WRpX8zNwbUI.webp" width="1280" height="533"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <div>
 <p class="eyebrow warm">Senior FX Technical Director · ILM | MPC | EA BioWare</p>
 <h3>Methods proven on feature film productions</h3>
@@ -1210,17 +1212,17 @@ code{
 </div>
 <div class="work">
 <article>
-<div class="media-slot"><button aria-label="Play Adaptive Fracture Synthesis" class="video-cover" data-title="Adaptive Fracture Synthesis" data-video="102sG5cjDiA" type="button"><img alt="Adaptive Fracture Synthesis" loading="lazy" src="assets/8kN5ruz0teY.jpg"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play Adaptive Fracture Synthesis" class="video-cover" data-title="Adaptive Fracture Synthesis" data-video="102sG5cjDiA" type="button"><img alt="Adaptive Fracture Synthesis" src="assets/launch/8kN5ruz0teY.webp" width="800" height="450"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <h3>Adaptive Fracture Synthesis</h3>
 <p>Built for <em>X-Men: Dark Phoenix</em> and presented at Houdini Tokyo HIVE 2025: fracture driven by geodesics, eikonal gradients and OpenSubdiv limit-surface sampling.</p>
 </article>
 <article>
-<div class="media-slot"><button aria-label="Play Face Peeling Using KineFX" class="video-cover" data-title="Face Peeling Using KineFX" data-video="HryJBbNwqDw" type="button"><img alt="Face Peeling Using KineFX" loading="lazy" src="assets/Ob8b1c4P04g.jpg"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play Face Peeling Using KineFX" class="video-cover" data-title="Face Peeling Using KineFX" data-video="HryJBbNwqDw" type="button"><img alt="Face Peeling Using KineFX" src="assets/launch/Ob8b1c4P04g.webp" width="800" height="450"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <h3>Face Peeling Using KineFX</h3>
 <p>Presented at Gamescom Asia 2022 in Singapore: procedural, art-directable polygon folding in VEX.</p>
 </article>
 <article>
-<div class="media-slot"><button aria-label="Play ASUS ProArt feature" class="video-cover" data-title="Create with ASUS ProArt" data-video="3Q5Rn86H_gE" type="button"><img alt="ASUS ProArt feature" loading="lazy" src="assets/3Q5Rn86H_gE.jpg"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
+<div class="media-slot"><button aria-label="Play ASUS ProArt feature" class="video-cover" data-title="Create with ASUS ProArt" data-video="3Q5Rn86H_gE" type="button"><img alt="ASUS ProArt feature" src="assets/launch/3Q5Rn86H_gE.webp" width="800" height="450"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
 <h3>ASUS ProArt feature</h3>
 <p>Pragmatic VEX was featured in the ASUS ProArt showcase series.</p>
 </article>
@@ -1432,7 +1434,7 @@ code{
 
 <section class="tools">
 <p>Made with</p>
-<img alt="Software and technology used with Pragmatic VEX" loading="lazy" src="https://pragmatic-vfx.com/logos.png"/>
+<img alt="Software and technology used with Pragmatic VEX" src="assets/launch/tools-logos.webp" width="960" height="201"/>
 </section>
 </main>
 
@@ -1441,23 +1443,7 @@ code{
 <a href="#top">Back to top</a>
 </footer>
 
-<script src="media.js"></script>
-<script>
-// Preload every image once the first screen has loaded, so nothing is blank while scrolling.
-// media.js defers below-the-fold images; this page overrides that after the load event.
-window.addEventListener('load', () => {
-  document.querySelectorAll('img').forEach((img) => {
-    img.loading = 'eager';
-    img.fetchPriority = 'auto';
-    const deferred = img.dataset.perfSrc;
-    if (deferred) {
-      img.src = deferred;
-      delete img.dataset.perfSrc;
-      img.dataset.perfState = 'loading';
-    }
-  });
-}, { once: true });
-</script>
+<script src="launch-media.js"></script>
 <script>
 (() => {
   const buttons = document.querySelectorAll('.segmented button[data-filter]');
