@@ -781,10 +781,10 @@ code{
 .price-card .btn{margin-top:auto}
 .price-actions{margin-top:auto;display:grid;gap:10px}
 .price-actions .btn{margin-top:0}
-.studio-vol-switch{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border:1px solid var(--line);border-radius:6px;background:var(--bg);gap:2px;margin-bottom:10px}
-.studio-vol-switch button{border:0;background:transparent;color:var(--sub);padding:6px 8px;border-radius:4px;font-size:12px;font-weight:600;transition:background .15s,color .15s}
-.studio-vol-switch button:hover{color:var(--txt)}
-.studio-vol-switch button[aria-pressed="true"]{background:var(--surface-2);color:var(--txt);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.studio-vol-switch{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:#0c0f16;gap:4px;margin-bottom:10px}
+.studio-vol-switch button{border:1px solid transparent;background:rgba(255,255,255,.03);color:#c2c9d6;padding:7px 8px;border-radius:5px;font-size:12.5px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
+.studio-vol-switch button:hover{background:rgba(255,255,255,.08);color:#fff}
+.studio-vol-switch button[aria-pressed="true"]{background:#1f2736;border-color:rgba(137,200,255,.55);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 3px rgba(0,0,0,.45)}
 .studio-tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .studio-tiers .btn{padding:10px 10px;font-size:12.5px}
 
@@ -1431,15 +1431,15 @@ code{
 </ul>
 <div class="price-actions">
 <div aria-label="Select volume for company license" class="studio-vol-switch" role="group">
-<button aria-pressed="true" data-studio-vol="v1" type="button">Volume 1</button>
+<button aria-pressed="false" data-studio-vol="v1" type="button">Volume 1</button>
 <button aria-pressed="false" data-studio-vol="v2" type="button">Volume 2</button>
-<button aria-pressed="false" data-studio-vol="both" type="button">Both</button>
+<button aria-pressed="true" data-studio-vol="both" type="button">Both</button>
 </div>
 <div class="studio-tiers" id="studio-tiers">
-<a class="btn studio full" data-tier="1-4" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=253491" rel="noopener noreferrer" target="_blank">1 to 4 people</a>
-<a class="btn studio full" data-tier="5-9" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=253492" rel="noopener noreferrer" target="_blank">5 to 9 people</a>
-<a class="btn studio full" data-tier="10-19" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=218298" rel="noopener noreferrer" target="_blank">10 to 19 people</a>
-<a class="btn studio full" data-tier="20-50" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=253174" rel="noopener noreferrer" target="_blank">20 to 50 people</a>
+<a class="btn studio full" data-tier="1-4" href="https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD&amp;method_id=STUDIO_1_4_TBD" rel="noopener noreferrer" target="_blank">1 to 4 people</a>
+<a class="btn studio full" data-tier="5-9" href="https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD&amp;method_id=STUDIO_5_9_TBD" rel="noopener noreferrer" target="_blank">5 to 9 people</a>
+<a class="btn studio full" data-tier="10-19" href="https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD&amp;method_id=STUDIO_10_19_TBD" rel="noopener noreferrer" target="_blank">10 to 19 people</a>
+<a class="btn studio full" data-tier="20-50" href="https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD&amp;method_id=STUDIO_20_50_TBD" rel="noopener noreferrer" target="_blank">20 to 50 people</a>
 </div>
 <a class="btn full" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20company%20licensing%20(50%2B%20people)">50+ people · Contact us</a>
 </div>
