@@ -124,7 +124,6 @@ code{
   object-fit:contain;
   display:block;
   transform:translateY(-7px);
-  filter:url(#splash-remove-black);
 }
 .nav-right{
   display:flex;
@@ -464,7 +463,7 @@ code{
 .logos-col h3{font-size:13px;font-weight:600;color:var(--sub);margin:0 0 4px}
 .logos-col small{display:block;font-size:11px;color:var(--dim);min-height:16px}
 .logo-img{display:flex;align-items:center;justify-content:center;padding-top:14px}
-.logo-img img{max-height:230px;max-width:100%;width:auto;height:auto;border-radius:6px;mix-blend-mode:screen;opacity:.88}
+.logo-img img{max-height:230px;max-width:100%;width:auto;height:auto;border-radius:6px}
 
 /* Why Pragmatic VEX: 2x2 hairline matrix */
 .principles{
@@ -804,7 +803,7 @@ code{
   text-transform:uppercase;
   color:var(--dim);
 }
-.tools img{width:min(480px,100%);height:auto;filter:url(#brand-background-key) grayscale(1);opacity:.6}
+.tools img{width:min(480px,100%);height:auto}
 .foot{
   border-top:1px solid var(--line);
   padding:26px 28px;
@@ -860,8 +859,6 @@ html.is-loading .page-loader{display:flex;position:fixed;inset:0;z-index:100;fle
 <div aria-hidden="true" class="page-loader"><div class="page-loader-mark">PRAGMATIC <em>VEX</em></div><div class="page-loader-bar"><span></span></div></div>
 <svg aria-hidden="true" height="0" width="0" style="position:absolute"><defs>
 <symbol id="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" style="fill:var(--pf);stroke:var(--ps);stroke-width:1"/><path d="M26 21 L44 32 L26 43 Z" style="fill:var(--pp)"/></symbol>
-<filter color-interpolation-filters="sRGB" height="100%" id="splash-remove-black" width="100%" x="0" y="0"><feColorMatrix in="SourceGraphic" result="blackKey" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 7 7 0 0"/><feComposite in="SourceGraphic" in2="blackKey" operator="in"/></filter>
-<filter color-interpolation-filters="sRGB" height="100%" id="brand-background-key" width="100%" x="0" y="0"><feColorMatrix in="SourceGraphic" result="difference" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .3333333333 .3333333333 .3333333333 0 -.0784313725"/><feComponentTransfer in="difference" result="mask"><feFuncA intercept="0" slope="10000" type="linear"/></feComponentTransfer><feComposite in="SourceGraphic" in2="mask" operator="in" result="foreground"/><feFlood flood-color="#07080a" result="page"/><feMerge><feMergeNode in="page"/><feMergeNode in="foreground"/></feMerge></filter>
 </defs></svg>
 
 <header class="site-nav">
