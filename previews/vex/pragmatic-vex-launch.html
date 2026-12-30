@@ -629,6 +629,7 @@ code{
 
 /* Three-column production notes strip */
 .notes-strip{
+  scroll-margin-top:88px;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   border:1px solid var(--line);
@@ -1204,10 +1205,10 @@ code{
 </div>
 </div>
 
-<div class="notes-strip">
-<article><p class="eyebrow">Before recording</p><h3>Planned and tested</h3><p>Every topic is worked out in advance. There is no live debugging and no thinking out loud about what to try next.</p></article>
-<article><p class="eyebrow">In the edit</p><h3>Edited for your time</h3><p>Cooking and waiting are cut. Typing, node layout and navigation run at 2 to 5 times speed wherever nothing is being explained.</p></article>
-<article><p class="eyebrow">Level</p><h3>Starts past the basics</h3><p>Basic Houdini and VEX are assumed. No lesson explains strings or how to call a function.</p></article>
+<div class="notes-strip" id="lesson-notes">
+<article><p class="eyebrow">Before recording</p><h3>Tested in Houdini</h3><p>Each setup is built and debugged in advance. The lesson walks through the VEX code and explains why it’s written that way.</p></article>
+<article><p class="eyebrow">Editing</p><h3>Playback speed</h3><p>Time spent waiting for nodes to cook is edited out. Typing, node layout and navigation are sped up 2× to 5× between explanations.</p></article>
+<article><p class="eyebrow">Prerequisites</p><h3>Houdini and VEX basics</h3><p>You should be comfortable building SOP networks, working with attributes and writing simple VEX in an Attribute Wrangle.</p></article>
 </div>
 </section>
 
@@ -1221,7 +1222,7 @@ code{
 <div>
 <p class="eyebrow warm">Senior FX Technical Director · ILM | MPC | EA BioWare</p>
 <h3>Methods proven on feature film productions</h3>
-<p>The methods taught in Pragmatic VEX were developed and used on feature film productions. The courses are for Houdini users who want that level of control over geometry, fields, deformation, simulations, custom solvers and their own tools.</p>
+<p>The techniques taught in Pragmatic VEX were developed and used on feature film productions. The courses are for Houdini users who want more control over geometry processing and simulation, and the ability to develop their own tools and solvers in VEX.</p>
 <div class="credits">
 <h4 class="eyebrow warm">Selected credits</h4>
 <p><em>The Lord of the Rings: The Rings of Power</em>, <em>Marvel’s Eternals</em>, <em>Star Wars: The Rise of Skywalker</em>, <em>X-Men: Dark Phoenix</em>, <em>X-Men: Apocalypse</em>, <em>Aquaman</em>, <em>Alien: Covenant</em>, <em>Pirates of the Caribbean: Dead Men Tell No Tales</em>, <em>Justice League</em>.</p>
