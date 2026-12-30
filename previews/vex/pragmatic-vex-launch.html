@@ -7,6 +7,7 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta name="pragmatic-preview-version" content="2026-12-23-launch-candidate"/>
 <title>Pragmatic VEX | Advanced Houdini VEX Courses</title>
+<script>document.documentElement.classList.add('is-loading');</script>
 <meta content="noindex,nofollow" name="robots"/>
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <meta content="Production problems in Houdini, the mathematics that solves them, and the VEX that implements it." name="description"/>
@@ -844,9 +845,19 @@ code{
   .cur-vol{padding:22px 20px 12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Initial loading state: content stays hidden until images are downloaded and decoded and fonts are ready (capped at 4 s).
+   The class is only added by script, so the page shows normally without JavaScript. */
+.page-loader{display:none}
+html.is-loading body>*:not(.page-loader){visibility:hidden}
+html.is-loading .page-loader{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg)}
+.page-loader-mark{font-size:15px;font-weight:850;letter-spacing:.11em;color:var(--txt)}
+.page-loader-mark em{font-style:normal;color:var(--warm)}
+.page-loader-bar{width:160px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.page-loader-bar span{display:block;height:100%;background:var(--warm);transform:scaleX(0);transform-origin:left;transition:transform .15s linear}
 </style>
 </head>
 <body>
+<div aria-hidden="true" class="page-loader"><div class="page-loader-mark">PRAGMATIC <em>VEX</em></div><div class="page-loader-bar"><span></span></div></div>
 <svg aria-hidden="true" height="0" width="0" style="position:absolute"><defs>
 <symbol id="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" style="fill:var(--pf);stroke:var(--ps);stroke-width:1"/><path d="M26 21 L44 32 L26 43 Z" style="fill:var(--pp)"/></symbol>
 <filter color-interpolation-filters="sRGB" height="100%" id="splash-remove-black" width="100%" x="0" y="0"><feColorMatrix in="SourceGraphic" result="blackKey" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 7 7 0 0"/><feComposite in="SourceGraphic" in2="blackKey" operator="in"/></filter>
@@ -1444,6 +1455,34 @@ code{
 </footer>
 
 <script src="launch-media.js"></script>
+<script>
+// Reveal the page once every image is downloaded and decoded and fonts are ready.
+// Bounded: the page is shown no later than 4 s after navigation start, whatever is still loading.
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('is-loading')) return;
+  const MAX_WAIT_MS = 4000;
+  const images = Array.from(document.images);
+  const bar = document.querySelector('.page-loader-bar span');
+  const total = images.length + 1;
+  let ready = 0;
+  const tick = () => { ready += 1; if (bar) bar.style.transform = `scaleX(${ready / total})`; };
+  const loaded = (img) => (img.complete && img.naturalWidth > 0)
+    ? Promise.resolve()
+    : new Promise((resolve) => { img.addEventListener('load', resolve, { once: true }); img.addEventListener('error', resolve, { once: true }); });
+  const decoded = (img) => loaded(img).then(() => (img.naturalWidth > 0 && img.decode ? img.decode().catch(() => {}) : null)).then(tick);
+  const fonts = (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick);
+  const everything = Promise.all([...images.map(decoded), fonts]);
+  const cap = new Promise((resolve) => setTimeout(resolve, Math.max(0, MAX_WAIT_MS - performance.now())));
+  Promise.race([everything, cap]).then(() => {
+    // Two frames: let the browser commit layout before the page becomes visible.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.remove('is-loading');
+      window.__pvexReveal = { at: performance.now(), complete: ready === total, ready, total };
+    }));
+  });
+})();
+</script>
 <script>
 (() => {
   const buttons = document.querySelectorAll('.segmented button[data-filter]');
