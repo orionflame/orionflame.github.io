@@ -772,6 +772,12 @@ code{
 .price-card .btn{margin-top:auto}
 .price-actions{margin-top:auto;display:grid;gap:10px}
 .price-actions .btn{margin-top:0}
+.studio-vol-switch{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border:1px solid var(--line);border-radius:6px;background:var(--bg);gap:2px;margin-bottom:10px}
+.studio-vol-switch button{border:0;background:transparent;color:var(--sub);padding:6px 8px;border-radius:4px;font-size:12px;font-weight:600;transition:background .15s,color .15s}
+.studio-vol-switch button:hover{color:var(--txt)}
+.studio-vol-switch button[aria-pressed="true"]{background:var(--surface-2);color:var(--txt);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.studio-tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio-tiers .btn{padding:10px 10px;font-size:12.5px}
 
 /* FAQ */
 .faq{border-top:1px solid var(--line);max-width:860px}
@@ -872,7 +878,7 @@ code{
 <h1>PRAGMATIC <em>VEX</em></h1>
 <p class="lead">Solve production geometry, simulation and FX problems in Houdini with custom VEX solutions when you need more control, better performance, or behavior stock nodes do not cover.</p>
 <div class="actions">
-<a class="btn primary" href="#pricing">Get both volumes ($1,390)</a>
+<a class="btn primary" href="#pricing">Get both volumes</a>
 <a class="btn" href="#volumes">Explore both volumes ↓</a>
 </div>
 </section>
@@ -954,7 +960,7 @@ code{
 <div class="utility-strip">
 <div class="utility-item">
 <div><b>Already own either volume?</b><p>Get the other volume for $695, your returning-customer price.</p></div>
-<a class="btn warm" href="#pricing">Returning price · $695</a>
+<a class="btn warm" href="#pricing">Returning customer price</a>
 </div>
 <div class="utility-item">
 <div><b>Buying for a company, studio, or team?</b><p>Individual licenses are for personal use by one person. Companies, studios, and teams require a commercial license.</p></div>
@@ -1378,8 +1384,8 @@ code{
 <li>Individual license for one person</li>
 </ul>
 <div class="price-actions">
-<a class="btn studio full" data-dpd-pending="volume2" href="https://animatrix.dpdcart.com/cart/add?product_id=VOLUME2_TBD" rel="noopener noreferrer" target="_blank">Buy Volume 2 ($795)</a>
-<a class="btn warm full" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=216868" rel="noopener noreferrer" target="_blank">Buy Volume 1 ($795)</a>
+<a class="btn studio full" data-dpd-pending="volume2" href="https://animatrix.dpdcart.com/cart/add?product_id=VOLUME2_TBD" rel="noopener noreferrer" target="_blank">Buy Volume 2</a>
+<a class="btn warm full" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=216868" rel="noopener noreferrer" target="_blank">Buy Volume 1</a>
 </div>
 </article>
 
@@ -1395,22 +1401,35 @@ code{
 <li>4K video, scene files and course material for both</li>
 <li>All Volume 2 chapters in development, as released</li>
 </ul>
-<a class="btn primary full" data-dpd-pending="bundle" href="https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD" rel="noopener noreferrer" target="_blank">Buy both volumes ($1,390)</a>
+<a class="btn primary full" data-dpd-pending="bundle" href="https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD" rel="noopener noreferrer" target="_blank">Buy both volumes</a>
 </article>
 
 <article class="price-card">
 <div class="price-head"><p class="eyebrow">Organizations</p></div>
 <h3>Company &amp; studio</h3>
 <p class="desc">For companies, VFX and animation studios, game developers, and teams licensing Pragmatic VEX.</p>
-<div class="amount"><strong>Company</strong></div>
-<span class="amount-note">Quoted by seat count and volumes needed</span>
+<div class="amount"><strong>Team tiers</strong></div>
+<span class="amount-note">Predefined tiers for 1 to 50 people; contact us for 50+</span>
 <ul class="price-list">
 <li>Multi-seat access for Volume 1, Volume 2, or both</li>
 <li>4K video, scene files and course material</li>
 <li>All Volume 2 chapters in development, as released</li>
-<li>Direct invoicing and company procurement support</li>
+<li>Direct invoicing available for 50+ seats</li>
 </ul>
-<a class="btn studio full" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20company%20and%20studio%20licensing">Request company licensing</a>
+<div class="price-actions">
+<div aria-label="Select volume for company license" class="studio-vol-switch" role="group">
+<button aria-pressed="true" data-studio-vol="v1" type="button">Volume 1</button>
+<button aria-pressed="false" data-studio-vol="v2" type="button">Volume 2</button>
+<button aria-pressed="false" data-studio-vol="both" type="button">Both</button>
+</div>
+<div class="studio-tiers" id="studio-tiers">
+<a class="btn studio full" data-tier="1-4" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=253491" rel="noopener noreferrer" target="_blank">1 to 4 people</a>
+<a class="btn studio full" data-tier="5-9" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=253492" rel="noopener noreferrer" target="_blank">5 to 9 people</a>
+<a class="btn studio full" data-tier="10-19" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=218298" rel="noopener noreferrer" target="_blank">10 to 19 people</a>
+<a class="btn studio full" data-tier="20-50" href="https://animatrix.dpdcart.com/cart/add?product_id=199182&amp;method_id=253174" rel="noopener noreferrer" target="_blank">20 to 50 people</a>
+</div>
+<a class="btn full" href="mailto:licensing@pragmatic-vfx.com?subject=Pragmatic%20VEX%20company%20licensing%20(50%2B%20people)">50+ people · Contact us</a>
+</div>
 </article>
 </div>
 </section>
@@ -1438,7 +1457,7 @@ code{
 </main>
 
 <footer class="foot">
-<span>© 2026 Pragmatic VFX</span>
+<span>© 2027 Pragmatic VFX</span>
 <a href="#top">Back to top</a>
 </footer>
 
@@ -1463,6 +1482,43 @@ code{
       const mode = btn.dataset.filter;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       applyFilter(mode);
+    });
+  });
+})();
+(() => {
+  const STUDIO_LINKS = {
+    v1: {
+      '1-4': 'https://animatrix.dpdcart.com/cart/add?product_id=199182&method_id=253491',
+      '5-9': 'https://animatrix.dpdcart.com/cart/add?product_id=199182&method_id=253492',
+      '10-19': 'https://animatrix.dpdcart.com/cart/add?product_id=199182&method_id=218298',
+      '20-50': 'https://animatrix.dpdcart.com/cart/add?product_id=199182&method_id=253174',
+    },
+    v2: {
+      '1-4': 'https://animatrix.dpdcart.com/cart/add?product_id=VOLUME2_TBD&method_id=STUDIO_1_4_TBD',
+      '5-9': 'https://animatrix.dpdcart.com/cart/add?product_id=VOLUME2_TBD&method_id=STUDIO_5_9_TBD',
+      '10-19': 'https://animatrix.dpdcart.com/cart/add?product_id=VOLUME2_TBD&method_id=STUDIO_10_19_TBD',
+      '20-50': 'https://animatrix.dpdcart.com/cart/add?product_id=VOLUME2_TBD&method_id=STUDIO_20_50_TBD',
+    },
+    both: {
+      '1-4': 'https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD&method_id=STUDIO_1_4_TBD',
+      '5-9': 'https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD&method_id=STUDIO_5_9_TBD',
+      '10-19': 'https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD&method_id=STUDIO_10_19_TBD',
+      '20-50': 'https://animatrix.dpdcart.com/cart/add?product_id=BUNDLE_TBD&method_id=STUDIO_20_50_TBD',
+    },
+  };
+  const switches = document.querySelectorAll('.studio-vol-switch button[data-studio-vol]');
+  const links = document.querySelectorAll('#studio-tiers a[data-tier]');
+  if (!switches.length || !links.length) return;
+  switches.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const vol = btn.dataset.studioVol;
+      const map = STUDIO_LINKS[vol];
+      if (!map) return;
+      switches.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      links.forEach((a) => {
+        const href = map[a.dataset.tier];
+        if (href) a.href = href;
+      });
     });
   });
 })();
