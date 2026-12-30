@@ -996,8 +996,8 @@ code{
 <p>Lessons use production-scale geometry, such as applying adaptive subdivision to a character head mesh, instead of simple boxes or grids. Real meshes expose edge cases and performance bottlenecks that simple test primitives hide.</p>
 </article>
 <article>
-<h3>When the stock tool is not enough</h3>
-<p>Stock nodes can be too slow, lack the control a shot needs, or break down at high detail. You implement custom VEX replacements where it matters, such as adaptive subdivision that cooks in seconds at levels where the stock node becomes unusable.</p>
+<h3>Custom tools when a shot needs them</h3>
+<p>Houdini's stock nodes are general-purpose by design. When a shot calls for specialized control or localized detail, you write focused VEX solutions for the problem, such as adaptive subdivision that refines only the regions you need instead of subdividing the entire mesh uniformly.</p>
 </article>
 <article>
 <h3>Know what Houdini is really doing</h3>
