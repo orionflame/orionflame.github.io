@@ -1179,24 +1179,24 @@ code{
 <div><h3>From a scalar to a direction</h3><p>Compute surface gradients directly from scalar attributes such as geodesic distance. Determine the direction of steepest increase along the surface and construct contour lines perpendicular to the gradient.</p><figure class="still"><img alt="Jean Grey with glowing cracks across her face in X-Men: Dark Phoenix" src="assets/launch/jean-grey-dark-phoenix.webp" width="900" height="377"/><figcaption>Jean Grey, <em>X-Men: Dark Phoenix</em></figcaption></figure></div>
 </div>
 
-<div class="row">
+<div class="row" id="heightfield-tracing" style="scroll-margin-top:72px">
 <div class="media-slot"><button aria-label="Play Gradient Descent · Heightfields" class="video-cover" data-title="Gradient Descent · Heightfields" data-video="TFaPW_jZtWc" type="button"><img alt="Gradient Descent Heightfields lesson frame" src="assets/launch/TFaPW_jZtWc.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>Heightfields, without converting them</h3><p>Converting a heightfield to polygons is slow, heavy on memory and tied to the resolution. Here the same tracing samples the heightfield volume directly.</p></div>
+<div><h3>Gradient and contour tracing on heightfields</h3><p>Compute gradients directly from the <code>height</code> volume in VEX. Trace paths of steepest ascent and descent or contours at a fixed elevation without converting the terrain to polygons.</p></div>
 </div>
 
 <div class="row">
 <div class="media-slot"><button aria-label="Play Catmull-Clark Subdivision" class="video-cover" data-title="Catmull-Clark Subdivision" data-video="CsR09ohdO0A" type="button"><img alt="Catmull-Clark Subdivision lesson frame" src="assets/launch/CsR09ohdO0A.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>Built from scratch in VEX</h3><p>Face points, edge points, vertex points and the new topology, written out in VEX. Once the subdivision logic is in your own code, you can add adaptivity and custom boundary handling where the stock node offers none.</p></div>
+<div><h3>Catmull-Clark subdivision in VEX</h3><p>Build a subdivision step from scratch in VEX. Compute the face points, edge points and updated vertex positions, then connect them to form one quad per polygon corner.</p></div>
 </div>
 
 <div class="row">
 <div class="media-slot"><button aria-label="Play OpenSubdiv Patches in VEX" class="video-cover" data-title="OpenSubdiv Patches in VEX" data-video="28ZWIumhwZA" type="button"><img alt="OpenSubdiv Patches in VEX lesson frame" src="assets/launch/28ZWIumhwZA.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>The documentation is a starting point</h3><p>Where a VEX function already does the job, the lesson shows what it returns and what it does underneath. Here that is <code>osd_patches()</code> and the patches behind each face of a subdivision hull.</p></div>
+<div><h3>Mapping faces to OpenSubdiv patches</h3><p>On a Catmull-Clark surface, a quad maps to one patch and a triangle maps to three. Use <code>osd_patches()</code> to get the patch IDs for each face of the control mesh.</p></div>
 </div>
 
 <div class="row">
 <div class="media-slot"><button aria-label="Play Moving Points to the Limit Surface" class="video-cover" data-title="Moving Points to the Limit Surface" data-video="_kw54o19Y2Q" type="button"><img alt="Moving Points to the Limit Surface lesson frame" src="assets/launch/_kw54o19Y2Q.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>Moving points to the limit surface</h3><p>Topics run in sequence and build in complexity. The subdivision and patch lessons lead directly to placing points on the limit surface itself.</p></div>
+<div><h3>Preserving shape after adaptive subdivision</h3><p>Adaptive subdivision can leave refined areas looking flatter than the surrounding mesh. Use each point’s patch ID and local UV coordinates to move it onto the original Catmull-Clark limit surface.</p></div>
 </div>
 
 <div class="row">
