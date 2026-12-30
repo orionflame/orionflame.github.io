@@ -1040,7 +1040,7 @@ html.is-loading .page-loader{display:flex;position:fixed;inset:0;z-index:100;fle
 <span class="tech-dev">Solver chapters in development</span>
 </div>
 <h3>Decompose a velocity field</h3>
-<p>Use Helmholtz decomposition to separate a velocity field into divergence-free, curl-free and harmonic components, subject to the boundary conditions. Compute the velocity-gradient tensor and analyze the deformation gradient in MPM. The solver chapters in development cover field reconstruction from divergence and curl.</p>
+<p>Use Helmholtz decomposition to separate a velocity field into divergence-free, curl-free and harmonic components, subject to the boundary conditions. Compute the velocity-gradient tensor and analyze the deformation gradient in MPM.</p>
 <div class="tech-terms">Velocity-gradient tensor · Helmholtz decomposition · Deformation gradient · Curl · Divergence · Linear solvers</div>
 </article>
 
@@ -1057,8 +1057,8 @@ html.is-loading .page-loader{display:flex;position:fixed;inset:0;z-index:100;fle
 <div class="tech-meta">
 <span class="tech-vol"><span class="dot blue"></span>Volume 2 · Fitting &amp; bounds</span>
 </div>
-<h3>Compute best-fit lines and planes directly</h3>
-<p>Compute least-squares lines and planes from the covariance matrix of a point cloud. The eigenvector associated with the largest eigenvalue gives the best-fit line direction, while the smallest gives the best-fit plane normal. Both pass through the centroid. Use principal axes to construct oriented bounding boxes and cylinders, and examine temporal consistency of their orientation.</p>
+<h3>Orientation and bounding volumes from point clouds</h3>
+<p>Use eigenvalue decomposition of the covariance matrix to recover the principal axes of a point cloud. Construct oriented bounding boxes and cylinders, derive best-fit directions and planes, and maintain consistent orientation across frames as the geometry transforms.</p>
 <div class="tech-terms">Covariance · PCA · EVD · SVD · OBB / OBC</div>
 </article>
 
