@@ -1443,6 +1443,22 @@ code{
 
 <script src="media.js"></script>
 <script>
+// Preload every image once the first screen has loaded, so nothing is blank while scrolling.
+// media.js defers below-the-fold images; this page overrides that after the load event.
+window.addEventListener('load', () => {
+  document.querySelectorAll('img').forEach((img) => {
+    img.loading = 'eager';
+    img.fetchPriority = 'auto';
+    const deferred = img.dataset.perfSrc;
+    if (deferred) {
+      img.src = deferred;
+      delete img.dataset.perfSrc;
+      img.dataset.perfState = 'loading';
+    }
+  });
+}, { once: true });
+</script>
+<script>
 (() => {
   const buttons = document.querySelectorAll('.segmented button[data-filter]');
   const cells = Array.from(document.querySelectorAll('#tech-grid .tech-cell'));
