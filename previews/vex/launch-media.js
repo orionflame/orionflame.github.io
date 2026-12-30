@@ -147,4 +147,15 @@
       // Ignore a player removed while the tab was being hidden.
     }
   });
+  // Warm image decode in the background after load (no overlay, no scroll hooks)
+  // so offscreen thumbnails are already decoded before the user scrolls down.
+  const warmDecode = () => {
+    for (const img of document.images) {
+      if (img.complete && img.naturalWidth > 0 && typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    }
+  };
+  if (document.readyState === 'complete') warmDecode();
+  else window.addEventListener('load', warmDecode, { once: true });
 })();
