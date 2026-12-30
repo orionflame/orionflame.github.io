@@ -1112,7 +1112,7 @@ html.is-loading .page-loader{display:flex;position:fixed;inset:0;z-index:100;fle
 <span class="tech-vol"><span class="dot warm"></span>Volume 1 · Subdivision</span>
 </div>
 <h3>Implement adaptive Catmull-Clark subdivision</h3>
-<p>Implement Catmull-Clark subdivision in VEX and refine selected regions of a mesh rather than increasing the subdivision level everywhere. Evaluate the OpenSubdiv limit surface to place the adaptively subdivided points on the smooth surface.</p>
+<p>Implement Catmull-Clark subdivision in VEX and refine selected regions of a mesh rather than increasing the subdivision level everywhere. Use OpenSubdiv to evaluate point positions directly on the Catmull-Clark limit surface, independently of the local subdivision level.</p>
 <div class="tech-terms">Catmull-Clark · Adaptive subdivision · OpenSubdiv · Boundary rules</div>
 </article>
 
