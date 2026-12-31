@@ -56,16 +56,33 @@
     return { title, direct };
   }
 
+  const START_VOLUME = 20;
   let activePlayer = null;
+  let apiReady;
+
+  // Load once on the first click. The embed still has native controls if the API is blocked.
+  function loadPlayerAPI() {
+    if (window.YT?.Player) return Promise.resolve(window.YT);
+    if (!apiReady) {
+      apiReady = new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'https://www.youtube.com/iframe_api';
+        window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+        script.onerror = () => {
+          apiReady = null;
+          script.remove();
+          resolve(null);
+        };
+        document.head.append(script);
+      });
+    }
+    return apiReady;
+  }
 
   function closePlayer(player, restoreFocus = true) {
     if (!player) return;
     clearTimeout(player.loadTimer);
-    try {
-      player.frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), EMBED_ORIGIN);
-    } catch (_) {
-      // The iframe may already be gone; cleanup still continues.
-    }
+    player.api?.destroy();
     player.slot.replaceChildren(player.button, player.direct);
     delete player.slot.dataset.state;
     if (activePlayer === player) activePlayer = null;
@@ -105,19 +122,19 @@
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       const params = new URLSearchParams({
-        autoplay: '1', rel: '0', playsinline: '1', enablejsapi: '1',
+        autoplay: '0', rel: '0', playsinline: '1', enablejsapi: '1',
         origin: location.origin, widget_referrer: location.href,
       });
       frame.src = `${EMBED_ORIGIN}/embed/${encodeURIComponent(button.dataset.video)}?${params}`;
 
-      const player = { button, direct, frame, loadTimer: 0, slot };
+      const player = { button, direct, frame, loadTimer: 0, slot, api: null };
       activePlayer = player;
 
       restore.addEventListener('click', () => closePlayer(player));
       frame.addEventListener('load', () => {
         if (activePlayer !== player) return;
         clearTimeout(player.loadTimer);
-        slot.dataset.state = 'playing';
+        slot.dataset.state = 'ready';
         status.hidden = true;
         status.textContent = '';
       }, { once: true });
@@ -138,6 +155,20 @@
       }, 12000);
 
       slot.replaceChildren(frame, direct, restore, status);
+      loadPlayerAPI().then((YT) => {
+        if (!YT || activePlayer !== player) return;
+        player.api = new YT.Player(frame, {
+          host: EMBED_ORIGIN,
+          events: {
+            onReady({ target }) {
+              if (activePlayer !== player) return;
+              // Set once, before playback. Leave subsequent slider changes alone.
+              target.setVolume(START_VOLUME);
+              if (!document.hidden) target.playVideo();
+            },
+          },
+        });
+      });
     });
   });
 
