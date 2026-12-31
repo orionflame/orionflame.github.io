@@ -68,7 +68,6 @@
     }
     player.slot.replaceChildren(player.button, player.direct);
     delete player.slot.dataset.state;
-    player.status.remove();
     if (activePlayer === player) activePlayer = null;
     if (restoreFocus && player.button.isConnected) player.button.focus();
   }
@@ -86,11 +85,12 @@
       if (activePlayer && activePlayer.slot !== slot) closePlayer(activePlayer, false);
       slot.dataset.state = 'loading';
 
-      const status = document.createElement('p');
-      status.className = 'media-status';
+      // Keep notices in the player. A sibling here would occupy the next grid cell.
+      const status = document.createElement('span');
+      status.className = 'player-title';
       status.setAttribute('role', 'status');
-      status.textContent = 'Loading YouTube player…';
-      slot.after(status);
+      status.style.right = '88px'; // Leave room for the close and YouTube controls.
+      status.hidden = true;
 
       const restore = document.createElement('button');
       restore.type = 'button';
@@ -105,12 +105,12 @@
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       const params = new URLSearchParams({
-        autoplay: '1', mute: '1', rel: '0', playsinline: '1', enablejsapi: '1',
+        autoplay: '1', rel: '0', playsinline: '1', enablejsapi: '1',
         origin: location.origin, widget_referrer: location.href,
       });
       frame.src = `${EMBED_ORIGIN}/embed/${encodeURIComponent(button.dataset.video)}?${params}`;
 
-      const player = { button, direct, frame, loadTimer: 0, restore, slot, status };
+      const player = { button, direct, frame, loadTimer: 0, slot };
       activePlayer = player;
 
       restore.addEventListener('click', () => closePlayer(player));
@@ -118,20 +118,26 @@
         if (activePlayer !== player) return;
         clearTimeout(player.loadTimer);
         slot.dataset.state = 'playing';
-        status.textContent = 'Starts muted. Press play if your browser paused autoplay.';
+        status.hidden = true;
+        status.textContent = '';
       }, { once: true });
-      frame.addEventListener('error', () => {
+      function showFallback(message) {
         if (activePlayer !== player) return;
         clearTimeout(player.loadTimer);
         slot.dataset.state = 'error';
-        status.textContent = 'YouTube could not load this embed. Use the YouTube link in the player corner.';
+        status.hidden = false;
+        status.textContent = message;
+      }
+      frame.addEventListener('error', () => {
+        showFallback('Video unavailable. Use the YouTube link.');
       }, { once: true });
       player.loadTimer = window.setTimeout(() => {
-        if (activePlayer !== player || slot.dataset.state !== 'loading') return;
-        status.textContent = 'The player is taking longer than expected. The direct YouTube link is available in the corner.';
+        if (slot.dataset.state === 'loading') {
+          showFallback('Still loading. You can open this video on YouTube.');
+        }
       }, 12000);
 
-      slot.replaceChildren(frame, direct, restore);
+      slot.replaceChildren(frame, direct, restore, status);
     });
   });
 
