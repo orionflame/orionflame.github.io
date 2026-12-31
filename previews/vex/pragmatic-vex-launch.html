@@ -1181,7 +1181,7 @@ code{
 
 <div class="row" id="heightfield-tracing" style="scroll-margin-top:72px">
 <div class="media-slot"><button aria-label="Play Gradient Descent · Heightfields" class="video-cover" data-title="Gradient Descent · Heightfields" data-video="TFaPW_jZtWc" type="button"><img alt="Gradient Descent Heightfields lesson frame" src="assets/launch/TFaPW_jZtWc.webp" width="1280" height="720"/><span aria-hidden="true" class="play"><svg><use href="#play"/></svg></span></button></div>
-<div><h3>Gradient and contour tracing on heightfields</h3><p>Trace paths of steepest ascent and descent directly on a heightfield without converting it to polygons. For contour lines, use the direction perpendicular to the gradient at each step.</p></div>
+<div><h3>Trace gradients and contours on heightfields</h3><p>Use <code>volumegradient()</code> to trace paths of steepest ascent and descent directly on a heightfield. For a heightfield in the XZ plane, cross the gradient with the up vector <code>{0, 1, 0}</code> to compute the contour tangent at each step.</p></div>
 </div>
 
 <div class="row">
